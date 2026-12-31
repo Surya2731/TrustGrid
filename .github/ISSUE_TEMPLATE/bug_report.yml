@@ -1,0 +1,72 @@
+name: Bug Report
+description: Report a reproducible bug in the backend, web app, CLI, or deployment stack.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a bug. If this is a **security vulnerability**, please do not file a public issue — use [GitHub Security Advisories](https://github.com/Surya2731/TrustGrid/security/advisories/new) instead.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Component / Area
+      options:
+        - Backend API / Auth / RBAC
+        - Identity Fabric / Risk Scoring
+        - Trust Map / Supply Chain
+        - Telemetry / Collectors / Detection
+        - Response Playbooks / Rollback
+        - Frontend Web App
+        - Database / Migrations / PostgreSQL RLS
+        - Docker / Kubernetes / CI
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear summary of the bug and observed behavior.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Exact commands, API requests, or UI steps to reproduce the issue.
+      placeholder: |
+        1. Run `...`
+        2. Send request / click `...`
+        3. Observe error `...`
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: |
+        - OS:
+        - Python / Node versions (`make versions`):
+        - Database (SQLite / PostgreSQL 17):
+        - Commit SHA:
+    validations:
+      required: false
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs or stack trace (redact any secrets)
+      render: shell
+    validations:
+      required: false

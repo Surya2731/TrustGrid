@@ -247,3 +247,10 @@ TrustGrid/
 - [Demo Walkthrough](docs/portfolio/README.md): guided walkthrough of the synthetic demo estate
 - [Specification](docs/PROJECT.md) and [Architecture Decision Records](docs/adr)
 - [Manual Test Plan](docs/MANUAL-TEST-PLAN.md) and [Feature & Test Tracker](docs/TRUSTGRID-Feature-and-Test-Plan.xlsx)
+- [Security Policy](SECURITY.md)
+
+---
+
+## License
+
+Licensed under the [Apache License, Version 2.0](LICENSE).
