@@ -1,0 +1,19 @@
+id: DR-026B
+detection_id: DR-026
+name: New right to run model jobs
+description: >
+  An account was given the right to run jobs on the AI platform, and neither the person who gave it
+  nor the account is on "Approved changes" for that moment.
+technique: T1098 Account Manipulation
+tactic: privilege_escalation
+sources: [ai_platform]
+severity: high
+type: threshold
+match:
+  action: model_job_permission_granted
+  outcome: {not: failure}
+  account: {not_in_list: approved_changes}
+  target.account: {not_in_list: approved_changes, or_missing: true}
+group_by: actor.id
+threshold: 1
+window: 1h

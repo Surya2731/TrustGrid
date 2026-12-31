@@ -1,0 +1,14 @@
+id: squid-proxy
+version: "1.0"
+name: Squid web proxy
+vendor: Squid
+summary: Web requests that went through a Squid proxy.
+parser: squid
+collects: [Web requests by user and address, Blocked requests, Bytes transferred]
+how_to_export:
+  - Squid writes access.log in its native format.
+  - Rotate it and copy the finished file into the collector's inbox.
+file_types: [.log, .txt]
+interval_minutes: 15
+silent_after_hours: 24
+max_lag_minutes: 1500

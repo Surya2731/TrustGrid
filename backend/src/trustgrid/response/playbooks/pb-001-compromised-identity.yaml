@@ -1,0 +1,25 @@
+id: PB-001
+name: Contain a compromised identity
+description: >
+  Somebody else is using this account. Ends its sessions, asks for a new password and takes back the
+  apps it let in. When the incident is critical the account is disabled as well. The person is
+  locked out until the help desk has called them back.
+mode: manual
+trigger:
+  incident_severity: [high, critical]
+  surface: identity
+on_error: continue
+steps:
+  - action: revoke_sessions
+    target: ${incident.actor}
+    timeout: 30s
+  - action: reset_password
+    target: ${incident.actor}
+  - action: disable_account
+    target: ${incident.actor}
+    when: ${incident.severity} == 'critical'
+  - action: revoke_oauth_grants
+    target: ${incident.actor}
+  - action: notify
+    channel: analyst-queue
+    message: Call the person behind ${incident.reference} back on a known number.

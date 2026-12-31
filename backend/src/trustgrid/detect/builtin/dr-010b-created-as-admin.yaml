@@ -1,0 +1,20 @@
+id: DR-010B
+detection_id: DR-010
+name: Account created as an administrator without an approved change
+description: >
+  An account was created with an administrator role from the start, and neither the person who did
+  it nor the new account is on "Approved changes" for that moment.
+technique: T1136 Create Account
+tactic: persistence
+sources: [idp, cloud_audit]
+severity: high
+type: threshold
+match:
+  action: [user_lifecycle_create, create_user]
+  outcome: {not: failure}
+  role_is_admin: true
+  account: {not_in_list: approved_changes}
+  target.account: {not_in_list: approved_changes, or_missing: true}
+group_by: actor.id
+threshold: 1
+window: 1h

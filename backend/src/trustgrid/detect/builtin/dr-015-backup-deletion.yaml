@@ -1,0 +1,47 @@
+id: DR-015
+detection_id: DR-015
+name: Backups deleted or recovery switched off
+description: >
+  Snapshots, recovery points or a backup vault deleted in the cloud, or shadow copies, the backup
+  catalog or Windows recovery removed on a computer: the usual last step before ransomware. Accounts
+  and machines on "Maintenance windows" are left alone, so put the account that rotates your backups
+  there or every rotation is reported. The computer half goes by the words of the command, so what
+  a script does is not seen; DR-015B reports the scripts of diskshadow. The SYSTEM account of each host gets an
+  alert of its own.
+technique: T1490 Inhibit System Recovery
+tactic: impact
+sources: [cloud_audit, endpoint]
+severity: critical
+type: threshold
+match:
+  - source_type: cloud_audit
+    action:
+      - delete_snapshot
+      - delete_db_snapshot
+      - delete_db_cluster_snapshot
+      - delete_backup_vault
+      - delete_recovery_point
+      - delete_backup_plan
+    outcome: success
+    actor.name: {not_in_list: maintenance_windows}
+    device_id: {not_in_list: maintenance_windows, or_missing: true}
+  - action: process_create
+    command:
+      contains_all:
+        - [vssadmin, delete, shadows]
+        - [vssadmin, resize, shadowstorage]
+        - [shadowcopy, delete]
+        - [win32_shadowcopy, remove-]
+        - [wbadmin, delete]
+        - [bcdedit, recoveryenabled no]
+        - [bcdedit, recoveryenabled off]
+        - [bcdedit, recoveryenabled 0]
+        - [bcdedit, recoveryenabled false]
+        - [reagentc, /disable]
+        - [diskshadow, delete, shadows]
+        - [bcdedit, bootstatuspolicy, ignoreallfailures]
+    actor.name: {not_in_list: maintenance_windows}
+    device_id: {not_in_list: maintenance_windows, or_missing: true}
+group_by: actor.id
+threshold: 1
+window: 1h

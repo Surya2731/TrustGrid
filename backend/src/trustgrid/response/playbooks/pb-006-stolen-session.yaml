@@ -1,0 +1,20 @@
+id: PB-006
+name: End a stolen session
+description: >
+  A sign-in that cannot be the person's own: another country within the hour, one session at two
+  addresses, or prompts until somebody gave in. Ends the sessions and asks for a new password. It
+  disables nothing, so a wrong guess costs one sign-in.
+mode: auto
+trigger:
+  incident_severity: [high, critical]
+  rule: [DR-001, DR-002, DR-003, DR-006]
+on_error: continue
+steps:
+  - action: revoke_sessions
+    target: ${incident.actor}
+    timeout: 15s
+  - action: reset_password
+    target: ${incident.actor}
+  - action: notify
+    channel: analyst-queue
+    message: Ask the person behind ${incident.reference} whether it was them.

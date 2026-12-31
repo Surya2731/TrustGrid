@@ -1,0 +1,171 @@
+{
+  "errors": [],
+  "parser": "sysmon",
+  "records": [
+    {
+      "action": "process_create",
+      "actor_id": "CORP\\ana.diaz",
+      "actor_kind": null,
+      "actor_name": "CORP\\ana.diaz",
+      "attributes": {
+        "command_line": "powershell.exe -nop -enc SQBFAFgA",
+        "event_id": 1,
+        "hashes": "SHA256=0123456789abcdef",
+        "image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "integrity_level": "Medium",
+        "parent_image": "C:\\Windows\\explorer.exe",
+        "process_guid": "{aaaaaaaa-0000-0000-0000-000000000001}",
+        "process_id": 4242
+      },
+      "city": null,
+      "country": null,
+      "device_id": "WS-FIN-07",
+      "line": 1,
+      "outcome": null,
+      "raw": {
+        "CommandLine": "powershell.exe -nop -enc SQBFAFgA",
+        "Computer": "WS-FIN-07",
+        "EventID": 1,
+        "Hashes": "SHA256=0123456789abcdef",
+        "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "IntegrityLevel": "Medium",
+        "ParentImage": "C:\\Windows\\explorer.exe",
+        "ProcessGuid": "{aaaaaaaa-0000-0000-0000-000000000001}",
+        "ProcessId": 4242,
+        "User": "CORP\\ana.diaz",
+        "UtcTime": "2026-12-01 14:00:01.123"
+      },
+      "session_id": null,
+      "source_type": "endpoint",
+      "src_ip": null,
+      "target_id": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "target_type": "process",
+      "timestamp": "2026-12-01 14:00:01.123"
+    },
+    {
+      "action": "network_connection",
+      "actor_id": "CORP\\ana.diaz",
+      "actor_kind": null,
+      "actor_name": "CORP\\ana.diaz",
+      "attributes": {
+        "destination_ip": "203.0.113.250",
+        "destination_port": "443",
+        "event_id": 3,
+        "image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "protocol": "tcp"
+      },
+      "city": null,
+      "country": null,
+      "device_id": "WS-FIN-07",
+      "line": 2,
+      "outcome": null,
+      "raw": {
+        "Computer": "WS-FIN-07",
+        "DestinationIp": "203.0.113.250",
+        "DestinationPort": "443",
+        "EventID": 3,
+        "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "Protocol": "tcp",
+        "SourceIp": "10.1.2.3",
+        "User": "CORP\\ana.diaz",
+        "UtcTime": "2026-12-01 14:00:05.000"
+      },
+      "session_id": null,
+      "source_type": "endpoint",
+      "src_ip": "10.1.2.3",
+      "target_id": "203.0.113.250:443",
+      "target_type": "network_endpoint",
+      "timestamp": "2026-12-01 14:00:05.000"
+    },
+    {
+      "action": "file_create",
+      "actor_id": "CORP\\ana.diaz",
+      "actor_kind": null,
+      "actor_name": "CORP\\ana.diaz",
+      "attributes": {
+        "event_id": 11,
+        "image": "C:\\Program Files\\Edge\\msedge.exe"
+      },
+      "city": null,
+      "country": null,
+      "device_id": "WS-FIN-07",
+      "line": 3,
+      "outcome": null,
+      "raw": {
+        "@timestamp": "2026-12-01T14:01:00.000Z",
+        "winlog": {
+          "computer_name": "WS-FIN-07",
+          "event_data": {
+            "Image": "C:\\Program Files\\Edge\\msedge.exe",
+            "TargetFilename": "C:\\Users\\ana.diaz\\Downloads\\invoice.zip",
+            "User": "CORP\\ana.diaz"
+          },
+          "event_id": 11
+        }
+      },
+      "session_id": null,
+      "source_type": "endpoint",
+      "src_ip": null,
+      "target_id": "C:\\Users\\ana.diaz\\Downloads\\invoice.zip",
+      "target_type": "file",
+      "timestamp": "2026-12-01T14:01:00.000Z"
+    },
+    {
+      "action": "dns_query",
+      "actor_id": "CORP\\ana.diaz",
+      "actor_kind": null,
+      "actor_name": "CORP\\ana.diaz",
+      "attributes": {
+        "event_id": 22,
+        "image": "C:\\Windows\\System32\\cmd.exe",
+        "query_results": "203.0.113.250;"
+      },
+      "city": null,
+      "country": null,
+      "device_id": "WS-FIN-07",
+      "line": 4,
+      "outcome": null,
+      "raw": {
+        "Computer": "WS-FIN-07",
+        "EventID": 22,
+        "Image": "C:\\Windows\\System32\\cmd.exe",
+        "QueryName": "evil.example.test",
+        "QueryResults": "203.0.113.250;",
+        "User": "CORP\\ana.diaz",
+        "UtcTime": "2026-12-01 14:02:00.000"
+      },
+      "session_id": null,
+      "source_type": "endpoint",
+      "src_ip": null,
+      "target_id": "evil.example.test",
+      "target_type": "domain",
+      "timestamp": "2026-12-01 14:02:00.000"
+    },
+    {
+      "action": "sysmon_event_255",
+      "actor_id": null,
+      "actor_kind": null,
+      "actor_name": null,
+      "attributes": {
+        "event_id": 255
+      },
+      "city": null,
+      "country": null,
+      "device_id": "WS-FIN-07",
+      "line": 5,
+      "outcome": null,
+      "raw": {
+        "Computer": "WS-FIN-07",
+        "EventID": 255,
+        "UtcTime": "2026-12-01 14:03:00.000"
+      },
+      "session_id": null,
+      "source_type": "endpoint",
+      "src_ip": null,
+      "target_id": null,
+      "target_type": null,
+      "timestamp": "2026-12-01 14:03:00.000"
+    }
+  ],
+  "truncated": false
+}

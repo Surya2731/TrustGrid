@@ -1,0 +1,30 @@
+id: DR-020
+detection_id: DR-020
+name: Hypervisor connects to a new outside address
+description: >
+  A hypervisor, or a device in the infrastructure inventory, opened a connection to an outside
+  address it did not use in the last 14 days. The machine must have been in the logs for three days;
+  before that it says nothing. Update servers that change their address are reported too: put the
+  machine on "Maintenance windows" while it is patched. Devices other than hypervisors are known
+  from the infrastructure import only.
+technique: T1071 Application Layer Protocol / T1572 Protocol Tunneling
+tactic: command_and_control
+sources: [hypervisor, endpoint]
+severity: high
+type: first_seen
+match:
+  - source_type: hypervisor
+    action: network_connection
+    attributes.destination_ip: {address: external}
+  - source_type: endpoint
+    action: network_connection
+    attributes.destination_ip: {address: external}
+    device_id: {in_list: infrastructure_assets}
+unless:
+  device_id: {in_list: maintenance_windows}
+group_by: device_id
+fields: [attributes.destination_ip]
+judged_on: entity
+history: 14d
+min_history: 3d
+window: 1h

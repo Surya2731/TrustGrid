@@ -1,0 +1,20 @@
+id: PB-004
+name: Rotate a leaked or old key
+description: >
+  A key that is too old, or in the wrong hands, was used. Rotates the key and blocks the address it
+  was used from. The old key cannot be put back: whatever still uses it stops working, so tell its
+  owner first.
+mode: manual
+trigger:
+  incident_severity: [medium, high, critical]
+  rule: [DR-009, DR-012, DR-016, DR-017]
+on_error: stop
+steps:
+  - action: rotate_key
+    target: ${incident.keys}
+  - action: block_address
+    target: ${incident.addresses}
+    on_error: continue
+  - action: notify
+    channel: key-owners
+    message: What still uses a key of ${incident.reference} needs the new one, if it was rotated.

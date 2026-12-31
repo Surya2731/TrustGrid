@@ -1,0 +1,126 @@
+{
+  "errors": [],
+  "parser": "trustgrid_json",
+  "records": [
+    {
+      "action": "password_reset",
+      "actor_id": "agent.lee@example.test",
+      "actor_kind": "human",
+      "actor_name": "Agent Lee",
+      "attributes": {
+        "ticket": "INC-1001",
+        "verified_by": "call back"
+      },
+      "city": null,
+      "country": null,
+      "device_id": "WS-LEE",
+      "line": 1,
+      "outcome": "success",
+      "raw": {
+        "action": "password_reset",
+        "actor": {
+          "id": "agent.lee@example.test",
+          "name": "Agent Lee",
+          "type": "human"
+        },
+        "attributes": {
+          "ticket": "INC-1001",
+          "verified_by": "call back"
+        },
+        "device_id": "WS-LEE",
+        "outcome": "success",
+        "source_type": "helpdesk",
+        "src_ip": "10.0.4.7",
+        "target": {
+          "id": "ana.diaz@example.test",
+          "type": "user"
+        },
+        "ts": "2026-12-01T09:00:00Z"
+      },
+      "session_id": null,
+      "source_type": "helpdesk",
+      "src_ip": "10.0.4.7",
+      "target_id": "ana.diaz@example.test",
+      "target_type": "user",
+      "timestamp": "2026-12-01T09:00:00Z"
+    },
+    {
+      "action": "mfa_reset",
+      "actor_id": "agent.lee@example.test",
+      "actor_kind": "human",
+      "actor_name": "agent.lee@example.test",
+      "attributes": {
+        "ticket": "INC-1002"
+      },
+      "city": "Austin",
+      "country": "US",
+      "device_id": null,
+      "line": 2,
+      "outcome": "failure",
+      "raw": {
+        "action": "mfa_reset",
+        "actor": {
+          "id": "agent.lee@example.test",
+          "type": "human"
+        },
+        "attributes": {
+          "nested": {
+            "stays": "in raw only"
+          },
+          "ticket": "INC-1002"
+        },
+        "geo": {
+          "city": "Austin",
+          "country": "US"
+        },
+        "outcome": "failure",
+        "source_type": "helpdesk",
+        "target": {
+          "id": "ben.okafor@example.test",
+          "type": "user"
+        },
+        "ts": "2026-12-01T09:20:00Z"
+      },
+      "session_id": null,
+      "source_type": "helpdesk",
+      "src_ip": null,
+      "target_id": "ben.okafor@example.test",
+      "target_type": "user",
+      "timestamp": "2026-12-01T09:20:00Z"
+    },
+    {
+      "action": "ticket.opened",
+      "actor_id": "ana.diaz@example.test",
+      "actor_kind": null,
+      "actor_name": "ana.diaz@example.test",
+      "attributes": {
+        "ticket": "INC-1003",
+        "urgent": true
+      },
+      "city": null,
+      "country": null,
+      "device_id": null,
+      "line": 3,
+      "outcome": null,
+      "raw": {
+        "action": "ticket.opened",
+        "actor": {
+          "id": "ana.diaz@example.test"
+        },
+        "attributes": {
+          "ticket": "INC-1003",
+          "urgent": true
+        },
+        "source_type": "helpdesk",
+        "ts": 1764582000
+      },
+      "session_id": null,
+      "source_type": "helpdesk",
+      "src_ip": null,
+      "target_id": null,
+      "target_type": null,
+      "timestamp": 1764582000
+    }
+  ],
+  "truncated": false
+}

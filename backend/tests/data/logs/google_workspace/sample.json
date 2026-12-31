@@ -1,0 +1,100 @@
+{
+  "kind": "admin#reports#activities",
+  "items": [
+    {
+      "kind": "admin#reports#activity",
+      "id": {
+        "time": "2026-12-01T12:00:00.000Z",
+        "uniqueQualifier": "-1111",
+        "applicationName": "login",
+        "customerId": "C01abc"
+      },
+      "actor": {
+        "callerType": "USER",
+        "email": "cy.novak@example.test",
+        "profileId": "110000000000000000001"
+      },
+      "ipAddress": "203.0.113.55",
+      "events": [
+        {
+          "type": "login",
+          "name": "login_success",
+          "parameters": [
+            {
+              "name": "login_type",
+              "value": "google_password"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "admin#reports#activity",
+      "id": {
+        "time": "2026-12-01T12:01:00.000Z",
+        "uniqueQualifier": "-2222",
+        "applicationName": "login",
+        "customerId": "C01abc"
+      },
+      "actor": {
+        "callerType": "USER",
+        "email": "cy.novak@example.test",
+        "profileId": "110000000000000000001"
+      },
+      "ipAddress": "198.51.100.99",
+      "events": [
+        {
+          "type": "login",
+          "name": "login_failure",
+          "parameters": [
+            {
+              "name": "login_type",
+              "value": "google_password"
+            },
+            {
+              "name": "login_failure_type",
+              "value": "login_failure_wrong_password"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "admin#reports#activity",
+      "id": {
+        "time": "2026-12-01T12:30:00.000Z",
+        "uniqueQualifier": "-3333",
+        "applicationName": "admin",
+        "customerId": "C01abc"
+      },
+      "actor": {
+        "callerType": "USER",
+        "email": "it.admin@example.test",
+        "profileId": "110000000000000000002"
+      },
+      "ipAddress": "203.0.113.22",
+      "events": [
+        {
+          "type": "USER_SETTINGS",
+          "name": "CHANGE_PASSWORD",
+          "parameters": [
+            {
+              "name": "USER_EMAIL",
+              "value": "cy.novak@example.test"
+            }
+          ]
+        },
+        {
+          "type": "USER_SETTINGS",
+          "name": "RESET_SIGN_IN_COOKIES",
+          "parameters": [
+            {
+              "name": "USER_EMAIL",
+              "value": "cy.novak@example.test"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

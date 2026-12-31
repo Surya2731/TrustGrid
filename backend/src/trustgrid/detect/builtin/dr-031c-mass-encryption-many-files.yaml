@@ -1,0 +1,26 @@
+id: DR-031C
+detection_id: DR-031
+name: One program gave very many files the same new ending
+description: >
+  One program on one host wrote at least 100 different files of three or more kinds within ten
+  minutes that all got the same unknown ending. It is DR-031B for a share that holds only a few
+  kinds of files. On many files of five kinds both fire, for the same program and host, and are one
+  incident; DR-031 never fires together with them. A job that gives three kinds of files an ending
+  of its own looks the same: put its account or machine on "Maintenance windows". Files of one or
+  two kinds are missed.
+technique: T1486 Data Encrypted for Impact
+tactic: impact
+sources: [endpoint]
+severity: high
+type: threshold
+match:
+  action: [file_create, file_rename]
+  word_ending_by: {exists: true}
+  actor.name: {not_in_list: maintenance_windows}
+  device_id: {not_in_list: maintenance_windows}
+group_by: word_ending_by
+distinct: document_kind
+threshold: 3
+also_distinct: target.id
+also_threshold: 100
+window: 10m

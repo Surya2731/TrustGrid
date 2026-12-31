@@ -1,0 +1,21 @@
+id: DR-026
+detection_id: DR-026
+name: AI service account uses far more tokens than usual
+description: >
+  A service account used at least four times as many AI tokens in an hour as in its busiest hour of
+  the last three days. Compared with its own history only: it says nothing about an account that was
+  not active in at least 12 of those 72 hours, or about people.
+technique: T1078 Valid Accounts
+tactic: initial_access
+sources: [ai_platform]
+severity: high
+type: baseline
+match: {action: ai_prompt, actor.type: [machine, ai_agent]}
+group_by: actor.id
+sum: attributes.tokens
+bucket: 1h
+history: 72
+min_history: 12
+sigma: 4
+above_peak: 4
+min_count: 20000

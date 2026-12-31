@@ -1,0 +1,19 @@
+id: DR-003B
+detection_id: DR-003
+name: Session used from a second address
+description: >
+  The same session identifier seen from two different addresses within a day. Everybody who takes a
+  laptop home does this, so it is a trace to look at next to other alerts, not a finding. It exists
+  because a stolen session replayed in the same country, in a log that gives no device, shows
+  nothing else. DR-003 reports a second device or country, as a high alert.
+technique: T1550.004 Web Session Cookie
+tactic: lateral_movement
+sources: [idp, saas_audit]
+severity: low
+type: threshold
+onset: fired
+match: {outcome: success, session_id: {exists: true}}
+group_by: session_id
+distinct: src_ip
+threshold: 2
+window: 1d

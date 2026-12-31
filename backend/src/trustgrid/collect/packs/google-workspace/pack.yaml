@@ -1,0 +1,13 @@
+id: google-workspace
+version: "1.0"
+name: Google Workspace audit
+vendor: Google
+summary: Sign-ins, admin changes and app authorisations from Google Workspace.
+parser: google_workspace
+collects: [Sign-ins and failures, Admin changes, OAuth app authorisations]
+how_to_export:
+  - Read the activities with the Admin SDK Reports API (activities.list) using a read-only service account.
+  - Save each answer as JSON in the collector's inbox.
+interval_minutes: 15
+silent_after_hours: 24
+max_lag_minutes: 360

@@ -1,0 +1,220 @@
+{
+  "errors": [],
+  "parser": "okta",
+  "records": [
+    {
+      "action": "user.session.start",
+      "actor_id": "00u1abcd2efGhIjK3l4m",
+      "actor_kind": "User",
+      "actor_name": "ana.diaz@example.test",
+      "attributes": {
+        "event_id": "a1f0c5e4-0001",
+        "message": "User login to Okta",
+        "severity": "INFO",
+        "transaction_id": "tx-1",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0)"
+      },
+      "city": "Austin",
+      "country": "United States",
+      "device_id": null,
+      "line": 1,
+      "outcome": "success",
+      "raw": {
+        "actor": {
+          "alternateId": "ana.diaz@example.test",
+          "displayName": "Ana Diaz",
+          "id": "00u1abcd2efGhIjK3l4m",
+          "type": "User"
+        },
+        "authenticationContext": {
+          "externalSessionId": "idxAbC123"
+        },
+        "client": {
+          "geographicalContext": {
+            "city": "Austin",
+            "country": "United States",
+            "state": "Texas"
+          },
+          "ipAddress": "203.0.113.10",
+          "userAgent": {
+            "browser": "CHROME",
+            "os": "Windows 10",
+            "rawUserAgent": "Mozilla/5.0 (Windows NT 10.0)"
+          }
+        },
+        "displayMessage": "User login to Okta",
+        "eventType": "user.session.start",
+        "outcome": {
+          "result": "SUCCESS"
+        },
+        "published": "2026-12-01T08:15:30.123Z",
+        "severity": "INFO",
+        "target": [
+          {
+            "alternateId": "Okta Dashboard",
+            "displayName": "Okta Dashboard",
+            "id": "0oa9xyz",
+            "type": "AppInstance"
+          }
+        ],
+        "transaction": {
+          "id": "tx-1",
+          "type": "WEB"
+        },
+        "uuid": "a1f0c5e4-0001"
+      },
+      "session_id": "idxAbC123",
+      "source_type": "idp",
+      "src_ip": "203.0.113.10",
+      "target_id": "Okta Dashboard",
+      "target_type": "AppInstance",
+      "timestamp": "2026-12-01T08:15:30.123Z"
+    },
+    {
+      "action": "user.session.start",
+      "actor_id": "00u1abcd2efGhIjK3l4m",
+      "actor_kind": "User",
+      "actor_name": "ana.diaz@example.test",
+      "attributes": {
+        "event_id": "a1f0c5e4-0002",
+        "message": "User login to Okta",
+        "reason": "INVALID_CREDENTIALS",
+        "severity": "WARN",
+        "user_agent": "curl/8.0"
+      },
+      "city": "Lagos",
+      "country": "Nigeria",
+      "device_id": null,
+      "line": 2,
+      "outcome": "failure",
+      "raw": {
+        "actor": {
+          "alternateId": "ana.diaz@example.test",
+          "displayName": "Ana Diaz",
+          "id": "00u1abcd2efGhIjK3l4m",
+          "type": "User"
+        },
+        "authenticationContext": {
+          "externalSessionId": "unknown"
+        },
+        "client": {
+          "geographicalContext": {
+            "city": "Lagos",
+            "country": "Nigeria"
+          },
+          "ipAddress": "198.51.100.7",
+          "userAgent": {
+            "rawUserAgent": "curl/8.0"
+          }
+        },
+        "displayMessage": "User login to Okta",
+        "eventType": "user.session.start",
+        "outcome": {
+          "reason": "INVALID_CREDENTIALS",
+          "result": "FAILURE"
+        },
+        "published": "2026-12-01T08:16:02.500Z",
+        "severity": "WARN",
+        "target": [],
+        "uuid": "a1f0c5e4-0002"
+      },
+      "session_id": null,
+      "source_type": "idp",
+      "src_ip": "198.51.100.7",
+      "target_id": null,
+      "target_type": null,
+      "timestamp": "2026-12-01T08:16:02.500Z"
+    },
+    {
+      "action": "user.account.update_password",
+      "actor_id": "00u9admin0000000001",
+      "actor_kind": "User",
+      "actor_name": "it.admin@example.test",
+      "attributes": {
+        "event_id": "a1f0c5e4-0003",
+        "message": "Update user password",
+        "severity": "INFO"
+      },
+      "city": null,
+      "country": null,
+      "device_id": null,
+      "line": 3,
+      "outcome": "success",
+      "raw": {
+        "actor": {
+          "alternateId": "it.admin@example.test",
+          "displayName": "IT Admin",
+          "id": "00u9admin0000000001",
+          "type": "User"
+        },
+        "client": {
+          "ipAddress": "203.0.113.22"
+        },
+        "displayMessage": "Update user password",
+        "eventType": "user.account.update_password",
+        "outcome": {
+          "result": "SUCCESS"
+        },
+        "published": "2026-12-01T09:00:00.000Z",
+        "severity": "INFO",
+        "target": [
+          {
+            "alternateId": "ana.diaz@example.test",
+            "displayName": "Ana Diaz",
+            "id": "00u1abcd2efGhIjK3l4m",
+            "type": "User"
+          }
+        ],
+        "uuid": "a1f0c5e4-0003"
+      },
+      "session_id": null,
+      "source_type": "idp",
+      "src_ip": "203.0.113.22",
+      "target_id": "ana.diaz@example.test",
+      "target_type": "User",
+      "timestamp": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "action": "policy.evaluate_sign_on",
+      "actor_id": null,
+      "actor_kind": "SystemPrincipal",
+      "actor_name": "system@okta.com",
+      "attributes": {
+        "event_id": "a1f0c5e4-0004",
+        "message": "Evaluation of sign-on policy",
+        "severity": "INFO"
+      },
+      "city": null,
+      "country": null,
+      "device_id": null,
+      "line": 4,
+      "outcome": null,
+      "raw": {
+        "actor": {
+          "alternateId": "system@okta.com",
+          "displayName": "Okta System",
+          "id": "unknown",
+          "type": "SystemPrincipal"
+        },
+        "client": {
+          "ipAddress": "not-an-ip"
+        },
+        "displayMessage": "Evaluation of sign-on policy",
+        "eventType": "policy.evaluate_sign_on",
+        "outcome": {
+          "result": "SKIPPED"
+        },
+        "published": "2026-12-01T09:30:00.000Z",
+        "severity": "INFO",
+        "uuid": "a1f0c5e4-0004"
+      },
+      "session_id": null,
+      "source_type": "idp",
+      "src_ip": null,
+      "target_id": null,
+      "target_type": null,
+      "timestamp": "2026-12-01T09:30:00.000Z"
+    }
+  ],
+  "truncated": false
+}

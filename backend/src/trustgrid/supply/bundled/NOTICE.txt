@@ -1,0 +1,32 @@
+Names in this folder that come from other people's work:
+
+popular_pypi.txt  The names (not the counts) from "Top PyPI Packages" by Hugo van Kemenade,
+                  https://hugovk.dev/top-pypi-packages/ (list of 2026-12-01), MIT License.
+popular_npm.txt   The names from "npm-high-impact" 1.14.0 by Titus Wormer,
+                  https://github.com/wooorm/npm-high-impact, MIT License. Two of the most
+                  downloaded and one of the most depended on in turn.
+
+Both are data only: names, most popular first, one on each line. The license of npm-high-impact:
+
+(The MIT License)
+
+Copyright (c) Titus Wormer <tituswormer@gmail.com>
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+'Software'), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

@@ -1,0 +1,143 @@
+{
+  "errors": [],
+  "parser": "vcenter",
+  "records": [
+    {
+      "action": "vim.event.UserLoginSessionEvent",
+      "actor_id": "VSPHERE.LOCAL\\Administrator",
+      "actor_kind": null,
+      "actor_name": "VSPHERE.LOCAL\\Administrator",
+      "attributes": {
+        "chain_id": 1001,
+        "event_id": 1001,
+        "message": "User VSPHERE.LOCAL\\Administrator logged in as pyvmomi"
+      },
+      "city": null,
+      "country": null,
+      "device_id": null,
+      "line": 1,
+      "outcome": "success",
+      "raw": {
+        "chainId": 1001,
+        "createdTime": "2026-12-01T15:00:00.000Z",
+        "eventTypeId": "vim.event.UserLoginSessionEvent",
+        "fullFormattedMessage": "User VSPHERE.LOCAL\\Administrator logged in as pyvmomi",
+        "ipAddress": "10.9.9.9",
+        "key": 1001,
+        "userName": "VSPHERE.LOCAL\\Administrator"
+      },
+      "session_id": null,
+      "source_type": "hypervisor",
+      "src_ip": "10.9.9.9",
+      "target_id": null,
+      "target_type": null,
+      "timestamp": "2026-12-01T15:00:00.000Z"
+    },
+    {
+      "action": "vim.event.BadUsernameSessionEvent",
+      "actor_id": "root",
+      "actor_kind": null,
+      "actor_name": "root",
+      "attributes": {
+        "chain_id": 1002,
+        "event_id": 1002,
+        "message": "Cannot login root@10.9.9.10"
+      },
+      "city": null,
+      "country": null,
+      "device_id": null,
+      "line": 2,
+      "outcome": "failure",
+      "raw": {
+        "chainId": 1002,
+        "createdTime": "2026-12-01T15:01:00.000Z",
+        "eventTypeId": "vim.event.BadUsernameSessionEvent",
+        "fullFormattedMessage": "Cannot login root@10.9.9.10",
+        "ipAddress": "10.9.9.10",
+        "key": 1002,
+        "userName": "root"
+      },
+      "session_id": null,
+      "source_type": "hypervisor",
+      "src_ip": "10.9.9.10",
+      "target_id": null,
+      "target_type": null,
+      "timestamp": "2026-12-01T15:01:00.000Z"
+    },
+    {
+      "action": "vim.event.VmPoweredOffEvent",
+      "actor_id": "VSPHERE.LOCAL\\Administrator",
+      "actor_kind": null,
+      "actor_name": "VSPHERE.LOCAL\\Administrator",
+      "attributes": {
+        "chain_id": 1003,
+        "event_id": 1003,
+        "host": "esx01",
+        "message": "vm-fileserver on esx01 is powered off"
+      },
+      "city": null,
+      "country": null,
+      "device_id": "esx01",
+      "line": 3,
+      "outcome": null,
+      "raw": {
+        "chainId": 1003,
+        "createdTime": "2026-12-01T15:05:00.000Z",
+        "eventTypeId": "vim.event.VmPoweredOffEvent",
+        "fullFormattedMessage": "vm-fileserver on esx01 is powered off",
+        "host": {
+          "name": "esx01"
+        },
+        "key": 1003,
+        "userName": "VSPHERE.LOCAL\\Administrator",
+        "vm": {
+          "name": "vm-fileserver"
+        }
+      },
+      "session_id": null,
+      "source_type": "hypervisor",
+      "src_ip": null,
+      "target_id": "vm-fileserver",
+      "target_type": "vm",
+      "timestamp": "2026-12-01T15:05:00.000Z"
+    },
+    {
+      "action": "vim.event.DatastoreFileDeletedEvent",
+      "actor_id": "VSPHERE.LOCAL\\Administrator",
+      "actor_kind": null,
+      "actor_name": "VSPHERE.LOCAL\\Administrator",
+      "attributes": {
+        "chain_id": 1004,
+        "event_id": 1004,
+        "host": "esx01",
+        "message": "File deleted from datastore"
+      },
+      "city": null,
+      "country": null,
+      "device_id": "esx01",
+      "line": 4,
+      "outcome": null,
+      "raw": {
+        "chainId": 1004,
+        "createdTime": "2026-12-01T15:06:00.000Z",
+        "ds": {
+          "name": "datastore1"
+        },
+        "eventTypeId": "vim.event.DatastoreFileDeletedEvent",
+        "fullFormattedMessage": "File deleted from datastore",
+        "host": {
+          "name": "esx01"
+        },
+        "key": 1004,
+        "userName": "VSPHERE.LOCAL\\Administrator"
+      },
+      "session_id": null,
+      "source_type": "hypervisor",
+      "src_ip": null,
+      "target_id": "datastore1",
+      "target_type": "datastore",
+      "timestamp": "2026-12-01T15:06:00.000Z"
+    }
+  ],
+  "truncated": false
+}

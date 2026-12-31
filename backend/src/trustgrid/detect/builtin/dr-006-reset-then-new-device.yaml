@@ -1,0 +1,29 @@
+id: DR-006
+detection_id: DR-006
+name: Help-desk reset, then a sign-in from a new device
+description: >
+  A password or MFA reset, and within two hours a sign-in to that account from a device or a
+  country it did not use in the last 14 days: how somebody who talked the help desk into a reset
+  gets in. A person who lost their laptop looks the same, so call them. It needs at least three
+  earlier sign-ins, the first of them three days ago or more: it says nothing about a new employee,
+  or during the first days of a new log source. A log with neither device nor country is not judged.
+technique: T1556 Modify Authentication Process / T1078 Valid Accounts
+tactic: initial_access
+sources: [helpdesk, idp]
+severity: critical
+type: sequence
+group_by: account
+window: 2h
+history: 14d
+min_history: 3d
+min_events: 3
+steps:
+  - name: reset
+    key: target.account
+    match:
+      - {source_type: helpdesk, action: [mfa_reset, password_reset], outcome: {not: failure}}
+      - action: [user_mfa_factor_reset_all, user_account_reset_password]
+        outcome: {not: failure}
+  - name: sign-in from a new device or country
+    match: {source_type: idp, action: login, outcome: success}
+    new: [device_id, geo.country]

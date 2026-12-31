@@ -1,0 +1,119 @@
+{
+  "Records": [
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEPRINCIPAL",
+        "arn": "arn:aws:iam::123456789012:user/dev.rao",
+        "accountId": "123456789012",
+        "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+        "userName": "dev.rao"
+      },
+      "eventTime": "2026-12-01T13:00:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "203.0.113.77",
+      "userAgent": "aws-cli/2.15",
+      "requestParameters": {
+        "bucketName": "finance-exports",
+        "key": "q4.csv"
+      },
+      "resources": [
+        {
+          "type": "AWS::S3::Object",
+          "ARN": "arn:aws:s3:::finance-exports/q4.csv"
+        }
+      ],
+      "eventID": "11111111-2222-3333-4444-555555555555",
+      "readOnly": true,
+      "eventType": "AwsApiCall",
+      "recipientAccountId": "123456789012"
+    },
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "AROAEXAMPLE:session1",
+        "arn": "arn:aws:sts::123456789012:assumed-role/Deploy/session1",
+        "accountId": "123456789012",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "userName": "Deploy",
+            "arn": "arn:aws:iam::123456789012:role/Deploy"
+          },
+          "attributes": {
+            "mfaAuthenticated": "false"
+          }
+        }
+      },
+      "eventTime": "2026-12-01T13:05:00Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "AttachRolePolicy",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "198.51.100.200",
+      "userAgent": "Terraform/1.6",
+      "requestParameters": {
+        "roleName": "Deploy",
+        "policyArn": "arn:aws:iam::aws:policy/AdministratorAccess"
+      },
+      "eventID": "11111111-2222-3333-4444-555555555556",
+      "readOnly": false,
+      "eventType": "AwsApiCall"
+    },
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEPRINCIPAL",
+        "arn": "arn:aws:iam::123456789012:user/dev.rao",
+        "accountId": "123456789012",
+        "userName": "dev.rao"
+      },
+      "eventTime": "2026-12-01T13:06:00Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "CreateAccessKey",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "203.0.113.77",
+      "errorCode": "AccessDenied",
+      "errorMessage": "User is not authorized to perform: iam:CreateAccessKey",
+      "requestParameters": {
+        "userName": "it.admin"
+      },
+      "eventID": "11111111-2222-3333-4444-555555555557"
+    },
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "cloudformation.amazonaws.com"
+      },
+      "eventTime": "2026-12-01T13:10:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "RunInstances",
+      "awsRegion": "eu-west-1",
+      "sourceIPAddress": "cloudformation.amazonaws.com",
+      "eventID": "11111111-2222-3333-4444-555555555558"
+    },
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "Root",
+        "principalId": "123456789012",
+        "arn": "arn:aws:iam::123456789012:root",
+        "accountId": "123456789012"
+      },
+      "eventTime": "2026-12-01T13:15:00Z",
+      "eventSource": "signin.amazonaws.com",
+      "eventName": "ConsoleLogin",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "192.0.2.9",
+      "responseElements": {
+        "ConsoleLogin": "Failure"
+      },
+      "eventID": "11111111-2222-3333-4444-555555555559"
+    }
+  ]
+}

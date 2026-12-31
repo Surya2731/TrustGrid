@@ -1,0 +1,228 @@
+{
+  "errors": [],
+  "parser": "google_workspace",
+  "records": [
+    {
+      "action": "login_success",
+      "actor_id": "110000000000000000001",
+      "actor_kind": "USER",
+      "actor_name": "cy.novak@example.test",
+      "attributes": {
+        "event_id": "-1111",
+        "event_type": "login",
+        "login_type": "google_password"
+      },
+      "city": null,
+      "country": null,
+      "device_id": null,
+      "line": 1,
+      "outcome": "success",
+      "raw": {
+        "actor": {
+          "callerType": "USER",
+          "email": "cy.novak@example.test",
+          "profileId": "110000000000000000001"
+        },
+        "events": [
+          {
+            "name": "login_success",
+            "parameters": [
+              {
+                "name": "login_type",
+                "value": "google_password"
+              }
+            ],
+            "type": "login"
+          }
+        ],
+        "id": {
+          "applicationName": "login",
+          "customerId": "C01abc",
+          "time": "2026-12-01T12:00:00.000Z",
+          "uniqueQualifier": "-1111"
+        },
+        "ipAddress": "203.0.113.55",
+        "kind": "admin#reports#activity"
+      },
+      "session_id": null,
+      "source_type": "idp",
+      "src_ip": "203.0.113.55",
+      "target_id": "login",
+      "target_type": "application",
+      "timestamp": "2026-12-01T12:00:00.000Z"
+    },
+    {
+      "action": "login_failure",
+      "actor_id": "110000000000000000001",
+      "actor_kind": "USER",
+      "actor_name": "cy.novak@example.test",
+      "attributes": {
+        "event_id": "-2222",
+        "event_type": "login",
+        "login_failure_type": "login_failure_wrong_password",
+        "login_type": "google_password"
+      },
+      "city": null,
+      "country": null,
+      "device_id": null,
+      "line": 2,
+      "outcome": "failure",
+      "raw": {
+        "actor": {
+          "callerType": "USER",
+          "email": "cy.novak@example.test",
+          "profileId": "110000000000000000001"
+        },
+        "events": [
+          {
+            "name": "login_failure",
+            "parameters": [
+              {
+                "name": "login_type",
+                "value": "google_password"
+              },
+              {
+                "name": "login_failure_type",
+                "value": "login_failure_wrong_password"
+              }
+            ],
+            "type": "login"
+          }
+        ],
+        "id": {
+          "applicationName": "login",
+          "customerId": "C01abc",
+          "time": "2026-12-01T12:01:00.000Z",
+          "uniqueQualifier": "-2222"
+        },
+        "ipAddress": "198.51.100.99",
+        "kind": "admin#reports#activity"
+      },
+      "session_id": null,
+      "source_type": "idp",
+      "src_ip": "198.51.100.99",
+      "target_id": "login",
+      "target_type": "application",
+      "timestamp": "2026-12-01T12:01:00.000Z"
+    },
+    {
+      "action": "CHANGE_PASSWORD",
+      "actor_id": "110000000000000000002",
+      "actor_kind": "USER",
+      "actor_name": "it.admin@example.test",
+      "attributes": {
+        "USER_EMAIL": "cy.novak@example.test",
+        "event_id": "-3333",
+        "event_type": "USER_SETTINGS"
+      },
+      "city": null,
+      "country": null,
+      "device_id": null,
+      "line": 3,
+      "outcome": null,
+      "raw": {
+        "actor": {
+          "callerType": "USER",
+          "email": "it.admin@example.test",
+          "profileId": "110000000000000000002"
+        },
+        "events": [
+          {
+            "name": "CHANGE_PASSWORD",
+            "parameters": [
+              {
+                "name": "USER_EMAIL",
+                "value": "cy.novak@example.test"
+              }
+            ],
+            "type": "USER_SETTINGS"
+          },
+          {
+            "name": "RESET_SIGN_IN_COOKIES",
+            "parameters": [
+              {
+                "name": "USER_EMAIL",
+                "value": "cy.novak@example.test"
+              }
+            ],
+            "type": "USER_SETTINGS"
+          }
+        ],
+        "id": {
+          "applicationName": "admin",
+          "customerId": "C01abc",
+          "time": "2026-12-01T12:30:00.000Z",
+          "uniqueQualifier": "-3333"
+        },
+        "ipAddress": "203.0.113.22",
+        "kind": "admin#reports#activity"
+      },
+      "session_id": null,
+      "source_type": "idp",
+      "src_ip": "203.0.113.22",
+      "target_id": "admin",
+      "target_type": "application",
+      "timestamp": "2026-12-01T12:30:00.000Z"
+    },
+    {
+      "action": "RESET_SIGN_IN_COOKIES",
+      "actor_id": "110000000000000000002",
+      "actor_kind": "USER",
+      "actor_name": "it.admin@example.test",
+      "attributes": {
+        "USER_EMAIL": "cy.novak@example.test",
+        "event_id": "-3333",
+        "event_type": "USER_SETTINGS"
+      },
+      "city": null,
+      "country": null,
+      "device_id": null,
+      "line": 3,
+      "outcome": null,
+      "raw": {
+        "actor": {
+          "callerType": "USER",
+          "email": "it.admin@example.test",
+          "profileId": "110000000000000000002"
+        },
+        "events": [
+          {
+            "name": "CHANGE_PASSWORD",
+            "parameters": [
+              {
+                "name": "USER_EMAIL",
+                "value": "cy.novak@example.test"
+              }
+            ],
+            "type": "USER_SETTINGS"
+          },
+          {
+            "name": "RESET_SIGN_IN_COOKIES",
+            "parameters": [
+              {
+                "name": "USER_EMAIL",
+                "value": "cy.novak@example.test"
+              }
+            ],
+            "type": "USER_SETTINGS"
+          }
+        ],
+        "id": {
+          "applicationName": "admin",
+          "customerId": "C01abc",
+          "time": "2026-12-01T12:30:00.000Z",
+          "uniqueQualifier": "-3333"
+        },
+        "ipAddress": "203.0.113.22",
+        "kind": "admin#reports#activity"
+      },
+      "session_id": null,
+      "source_type": "idp",
+      "src_ip": "203.0.113.22",
+      "target_id": "admin",
+      "target_type": "application",
+      "timestamp": "2026-12-01T12:30:00.000Z"
+    }
+  ],
+  "truncated": false
+}

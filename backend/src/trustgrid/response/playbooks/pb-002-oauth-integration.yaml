@@ -1,0 +1,19 @@
+id: PB-002
+name: Cut off a compromised integration
+description: >
+  An app's token is reading more than it should, or from somewhere new, or somebody let in an app
+  that nobody knows. Revokes the grant and blocks the address the token was used from. The app stops
+  working for everybody until it is approved again.
+mode: auto
+trigger:
+  incident_severity: [high, critical]
+  rule: [DR-004, DR-005, DR-005B, DR-030]
+on_error: continue
+steps:
+  - action: revoke_oauth_grants
+    target: ${incident.grants}
+  - action: block_address
+    target: ${incident.addresses}
+  - action: notify
+    channel: app-owners
+    message: Check the integration in ${incident.reference}. Approve it again once it is clean.

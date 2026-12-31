@@ -1,0 +1,62 @@
+id: DR-022
+detection_id: DR-022
+name: Administrator ran a tool from an untrusted site
+description: >
+  A program was downloaded from a domain that is not on "Trusted domains", and within four hours the
+  same person started a program or script from their download folder or desktop with administrator
+  rights. A disk image that is opened gets a drive of its own: DR-022B looks at that. Add the
+  vendors you use: a tool from a vendor's own site that is not on the list is reported as well.
+  The proxy must see the address of the file or its type: without inspection of encrypted traffic it
+  sees neither. Who is an administrator comes from the rights the program ran with, or from the
+  identities you import.
+technique: T1189 Drive-by Compromise
+tactic: initial_access
+sources: [proxy, endpoint]
+severity: high
+type: sequence
+group_by: account
+window: 4h
+steps:
+  - name: program downloaded
+    match:
+      - source_type: proxy
+        action: get
+        outcome: {not: failure}
+        attributes.domain: {not_in_list: trusted_domains}
+        url_path:
+          ignore_case: true
+          suffix: [.exe, .msi, .msix, .iso, .img, .zip, .7z, .rar, .hta, .vbs, .ps1, .bat, .cmd]
+      - source_type: proxy
+        action: get
+        outcome: {not: failure}
+        attributes.domain: {not_in_list: trusted_domains}
+        attributes.content_type:
+          ignore_case: true
+          contains:
+            - x-msdownload
+            - x-msdos-program
+            - x-dosexec
+            - portable-executable
+            - x-msi
+            - x-ms-installer
+            - x-iso9660
+  - name: started with administrator rights
+    match:
+      - action: process_create
+        runs_file:
+          contains:
+            - '\downloads\'
+            - '\desktop\'
+            - '\appdata\local\temp\temp1_'
+            - '\appdata\local\temp\7z'
+            - /downloads/
+        attributes.integrity_level: {in: [high, system], ignore_case: true}
+      - action: process_create
+        runs_file:
+          contains:
+            - '\downloads\'
+            - '\desktop\'
+            - '\appdata\local\temp\temp1_'
+            - '\appdata\local\temp\7z'
+            - /downloads/
+        actor.name: {in_list: admin_accounts}

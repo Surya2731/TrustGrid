@@ -1,0 +1,120 @@
+{
+  "errors": [],
+  "parser": "entra_signin",
+  "records": [
+    {
+      "action": "sign_in",
+      "actor_id": "3d1f1a0e-0000-4a11-8a8a-0123456789ab",
+      "actor_kind": "User",
+      "actor_name": "ben.okafor@example.test",
+      "attributes": {
+        "client_app": "Browser",
+        "conditional_access": "success",
+        "error_code": 0,
+        "event_id": "66ea54eb-6301-4ee5-be62-ff5a759b0100",
+        "failure_reason": "Other.",
+        "interactive": true,
+        "resource": "Office 365 Exchange Online",
+        "risk_level": "none"
+      },
+      "city": "Lagos",
+      "country": "NG",
+      "device_id": "d1e2v3",
+      "line": 1,
+      "outcome": "success",
+      "raw": {
+        "appDisplayName": "Microsoft Office 365 Portal",
+        "appId": "de8bc8b5-d9f9-48b1-a8ad-b748da725064",
+        "clientAppUsed": "Browser",
+        "conditionalAccessStatus": "success",
+        "correlationId": "cc1b1f3c-aaaa-4bbb-8ccc-111122223333",
+        "createdDateTime": "2026-12-01T10:05:11Z",
+        "deviceDetail": {
+          "browser": "Edge 120",
+          "deviceId": "d1e2v3",
+          "displayName": "BEN-LAPTOP",
+          "operatingSystem": "Windows 11"
+        },
+        "id": "66ea54eb-6301-4ee5-be62-ff5a759b0100",
+        "ipAddress": "192.0.2.44",
+        "isInteractive": true,
+        "location": {
+          "city": "Lagos",
+          "countryOrRegion": "NG",
+          "geoCoordinates": {
+            "latitude": 6.45,
+            "longitude": 3.39
+          },
+          "state": "Lagos"
+        },
+        "resourceDisplayName": "Office 365 Exchange Online",
+        "riskLevelAggregated": "none",
+        "status": {
+          "additionalDetails": null,
+          "errorCode": 0,
+          "failureReason": "Other."
+        },
+        "userDisplayName": "Ben Okafor",
+        "userId": "3d1f1a0e-0000-4a11-8a8a-0123456789ab",
+        "userPrincipalName": "ben.okafor@example.test"
+      },
+      "session_id": "cc1b1f3c-aaaa-4bbb-8ccc-111122223333",
+      "source_type": "idp",
+      "src_ip": "192.0.2.44",
+      "target_id": "Microsoft Office 365 Portal",
+      "target_type": "application",
+      "timestamp": "2026-12-01T10:05:11Z"
+    },
+    {
+      "action": "sign_in",
+      "actor_id": "3d1f1a0e-0000-4a11-8a8a-0123456789ab",
+      "actor_kind": "User",
+      "actor_name": "ben.okafor@example.test",
+      "attributes": {
+        "client_app": "Browser",
+        "conditional_access": "failure",
+        "error_code": 50126,
+        "event_id": "66ea54eb-6301-4ee5-be62-ff5a759b0101",
+        "failure_reason": "Invalid username or password or Invalid on-premise username or password.",
+        "interactive": true,
+        "risk_level": "high"
+      },
+      "city": "Moscow",
+      "country": "RU",
+      "device_id": null,
+      "line": 2,
+      "outcome": "failure",
+      "raw": {
+        "appDisplayName": "Microsoft Office 365 Portal",
+        "appId": "de8bc8b5-d9f9-48b1-a8ad-b748da725064",
+        "clientAppUsed": "Browser",
+        "conditionalAccessStatus": "failure",
+        "correlationId": "cc1b1f3c-aaaa-4bbb-8ccc-111122223334",
+        "createdDateTime": "2026-12-01T10:07:40Z",
+        "deviceDetail": {},
+        "id": "66ea54eb-6301-4ee5-be62-ff5a759b0101",
+        "ipAddress": "2001:db8::1",
+        "isInteractive": true,
+        "location": {
+          "city": "Moscow",
+          "countryOrRegion": "RU"
+        },
+        "riskLevelAggregated": "high",
+        "status": {
+          "errorCode": 50126,
+          "failureReason": "Invalid username or password or Invalid on-premise username or password."
+        },
+        "userDisplayName": "Ben Okafor",
+        "userId": "3d1f1a0e-0000-4a11-8a8a-0123456789ab",
+        "userPrincipalName": "ben.okafor@example.test"
+      },
+      "session_id": "cc1b1f3c-aaaa-4bbb-8ccc-111122223334",
+      "source_type": "idp",
+      "src_ip": "2001:db8::1",
+      "target_id": "Microsoft Office 365 Portal",
+      "target_type": "application",
+      "timestamp": "2026-12-01T10:07:40Z"
+    }
+  ],
+  "truncated": false
+}

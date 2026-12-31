@@ -1,0 +1,123 @@
+[
+  {
+    "uuid": "a1f0c5e4-0001",
+    "published": "2026-12-01T08:15:30.123Z",
+    "eventType": "user.session.start",
+    "displayMessage": "User login to Okta",
+    "severity": "INFO",
+    "actor": {
+      "id": "00u1abcd2efGhIjK3l4m",
+      "type": "User",
+      "alternateId": "ana.diaz@example.test",
+      "displayName": "Ana Diaz"
+    },
+    "client": {
+      "userAgent": {
+        "rawUserAgent": "Mozilla/5.0 (Windows NT 10.0)",
+        "os": "Windows 10",
+        "browser": "CHROME"
+      },
+      "ipAddress": "203.0.113.10",
+      "geographicalContext": {
+        "city": "Austin",
+        "state": "Texas",
+        "country": "United States"
+      }
+    },
+    "outcome": {
+      "result": "SUCCESS"
+    },
+    "authenticationContext": {
+      "externalSessionId": "idxAbC123"
+    },
+    "target": [
+      {
+        "id": "0oa9xyz",
+        "type": "AppInstance",
+        "alternateId": "Okta Dashboard",
+        "displayName": "Okta Dashboard"
+      }
+    ],
+    "transaction": {
+      "id": "tx-1",
+      "type": "WEB"
+    }
+  },
+  {
+    "uuid": "a1f0c5e4-0002",
+    "published": "2026-12-01T08:16:02.500Z",
+    "eventType": "user.session.start",
+    "displayMessage": "User login to Okta",
+    "severity": "WARN",
+    "actor": {
+      "id": "00u1abcd2efGhIjK3l4m",
+      "type": "User",
+      "alternateId": "ana.diaz@example.test",
+      "displayName": "Ana Diaz"
+    },
+    "client": {
+      "userAgent": {
+        "rawUserAgent": "curl/8.0"
+      },
+      "ipAddress": "198.51.100.7",
+      "geographicalContext": {
+        "city": "Lagos",
+        "country": "Nigeria"
+      }
+    },
+    "outcome": {
+      "result": "FAILURE",
+      "reason": "INVALID_CREDENTIALS"
+    },
+    "authenticationContext": {
+      "externalSessionId": "unknown"
+    },
+    "target": []
+  },
+  {
+    "uuid": "a1f0c5e4-0003",
+    "published": "2026-12-01T09:00:00.000Z",
+    "eventType": "user.account.update_password",
+    "displayMessage": "Update user password",
+    "severity": "INFO",
+    "actor": {
+      "id": "00u9admin0000000001",
+      "type": "User",
+      "alternateId": "it.admin@example.test",
+      "displayName": "IT Admin"
+    },
+    "client": {
+      "ipAddress": "203.0.113.22"
+    },
+    "outcome": {
+      "result": "SUCCESS"
+    },
+    "target": [
+      {
+        "id": "00u1abcd2efGhIjK3l4m",
+        "type": "User",
+        "alternateId": "ana.diaz@example.test",
+        "displayName": "Ana Diaz"
+      }
+    ]
+  },
+  {
+    "uuid": "a1f0c5e4-0004",
+    "published": "2026-12-01T09:30:00.000Z",
+    "eventType": "policy.evaluate_sign_on",
+    "displayMessage": "Evaluation of sign-on policy",
+    "severity": "INFO",
+    "actor": {
+      "id": "unknown",
+      "type": "SystemPrincipal",
+      "alternateId": "system@okta.com",
+      "displayName": "Okta System"
+    },
+    "client": {
+      "ipAddress": "not-an-ip"
+    },
+    "outcome": {
+      "result": "SKIPPED"
+    }
+  }
+]

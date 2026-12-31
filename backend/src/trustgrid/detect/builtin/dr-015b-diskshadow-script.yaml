@@ -1,0 +1,24 @@
+id: DR-015B
+detection_id: DR-015
+name: Shadow copies handled by a script
+description: >
+  diskshadow was started with a script (/s). Such a script can delete every shadow copy, and
+  attackers use it because the command does not show that; it can also be an ordinary backup job, and
+  the log does not say what is in the script. So look at it, or put the account or the machine that
+  makes your backups on "Maintenance windows". DR-015 is about commands that say what they delete.
+technique: T1490 Inhibit System Recovery
+tactic: impact
+sources: [endpoint]
+severity: medium
+type: threshold
+match:
+  action: process_create
+  command:
+    contains_all:
+      - [diskshadow, " /s"]
+      - [diskshadow, " -s"]
+  actor.name: {not_in_list: maintenance_windows}
+  device_id: {not_in_list: maintenance_windows, or_missing: true}
+group_by: actor.id
+threshold: 1
+window: 1h

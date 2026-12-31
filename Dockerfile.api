@@ -1,0 +1,39 @@
+# Minimal, non-root container image for the TRUSTGRID API (PLT-11).
+FROM python:3.12-slim-bookworm AS builder
+
+COPY --from=ghcr.io/astral-sh/uv:0.7.12 /uv /usr/local/bin/uv
+
+ENV UV_COMPILE_BYTECODE=1 \
+    UV_LINK_MODE=copy \
+    UV_PYTHON_DOWNLOADS=never
+
+WORKDIR /app
+COPY backend/pyproject.toml backend/uv.lock ./
+RUN uv sync --locked --no-dev --no-install-project
+
+COPY backend/src ./src
+RUN uv sync --locked --no-dev --no-editable
+
+FROM python:3.12-slim-bookworm AS runtime
+
+RUN groupadd --gid 10001 --system trustgrid \
+    && useradd --uid 10001 --gid 10001 --system --no-create-home --shell /sbin/nologin trustgrid \
+    && mkdir -p /data \
+    && chown 10001:10001 /data \
+    && chmod 0700 /data
+
+WORKDIR /app
+COPY --from=builder --chown=10001:10001 /app/.venv /app/.venv
+
+ENV PATH="/app/.venv/bin:$PATH" \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    TRUSTGRID_DATA_DIR=/data
+
+USER 10001:10001
+EXPOSE 8000
+
+HEALTHCHECK --interval=15s --timeout=5s --start-period=15s --retries=3 \
+    CMD ["python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=3)"]
+
+CMD ["uvicorn", "--factory", "trustgrid.api.app:create_app", "--host", "0.0.0.0", "--port", "8000", "--no-proxy-headers", "--no-server-header"]

@@ -1,0 +1,13 @@
+id: windows-sysmon
+version: "1.0"
+name: Windows Sysmon
+vendor: Microsoft
+summary: Process, network and file activity from Windows machines that run Sysmon.
+parser: sysmon
+collects: [Process starts, Network connections, File and registry activity]
+how_to_export:
+  - Forward the Microsoft-Windows-Sysmon/Operational channel with your log shipper as JSON, one event per line.
+  - Write the files to the collector's inbox.
+interval_minutes: 15
+silent_after_hours: 24
+max_lag_minutes: 60

@@ -1,0 +1,26 @@
+id: DR-016B
+detection_id: DR-016
+name: Hypervisor settings changed outside working hours
+description: >
+  The configuration of a hypervisor changed at night or at the weekend, and neither the account nor
+  the machine is on "Approved changes" or "Maintenance windows". The hours are 07:00 to 19:00,
+  Monday to Friday, UTC: set hours, days and time_zone to your own, or it reports ordinary work.
+technique: T1562 Impair Defenses
+tactic: defense_evasion
+sources: [hypervisor]
+severity: high
+type: threshold
+match:
+  source_type: hypervisor
+  action: host_config_changed
+  outcome: {not: failure}
+  time: outside_hours
+  account: {not_in_list: approved_changes}
+  actor.name: {not_in_list: maintenance_windows}
+  device_id: {not_in_list: maintenance_windows, or_missing: true}
+hours: "07:00-19:00"
+days: mon-fri
+time_zone: UTC
+group_by: actor.id
+threshold: 1
+window: 1h

@@ -1,0 +1,20 @@
+id: DR-002
+detection_id: DR-002
+name: MFA fatigue
+description: >
+  Several denied MFA push prompts for one account, then a successful sign-in: the pattern of an
+  attacker wearing a user down until they approve. Three prompts in the 15 minutes before the
+  sign-in are enough, however long it had been going on.
+technique: T1621 MFA Request Generation
+tactic: credential_access
+sources: [idp]
+severity: high
+type: sequence
+group_by: actor.id
+window: 15m
+steps:
+  - name: denied prompts
+    match: {action: user_mfa_okta_verify_deny_push}
+    count: 3
+  - name: sign-in
+    match: {action: login, outcome: success}

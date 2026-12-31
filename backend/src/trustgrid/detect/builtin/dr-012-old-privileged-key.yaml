@@ -1,0 +1,23 @@
+id: DR-012
+detection_id: DR-012
+name: Old privileged key used
+description: >
+  A key of a privileged account was used although it is older than the rotation limit (90 days
+  unless you changed it). One alert for as long as it is used every day. The keys and their age come
+  from the credentials you import: with none imported this rule stays silent. Where the import does
+  not give the key's id, as with the AWS credential report, it fires only when every key the account
+  has is too old.
+technique: T1552 Unsecured Credentials
+tactic: credential_access
+sources: [cloud_audit]
+severity: medium
+type: threshold
+match:
+  - source_type: cloud_audit
+    attributes.access_key_id: {in_list: old_privileged_keys}
+  - source_type: cloud_audit
+    attributes.access_key_id: {prefix: AKIA}
+    actor.name: {in_list: old_key_accounts}
+group_by: actor.id
+threshold: 1
+window: 1d

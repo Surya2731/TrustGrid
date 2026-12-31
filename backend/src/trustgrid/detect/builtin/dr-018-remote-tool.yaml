@@ -1,0 +1,20 @@
+id: DR-018
+detection_id: DR-018
+name: Remote-access tool that is not approved
+description: >
+  A remote-access or remote-management tool was installed, or a portable one was started, and it is
+  not on "Approved remote tools" for that device. With an empty list every such tool is reported. A
+  running program is recognised by its file name, which is a hint and not proof, and one that was
+  renamed is missed.
+technique: T1219 Remote Access Software
+tactic: command_and_control
+sources: [endpoint]
+severity: high
+type: threshold
+match:
+  source_type: endpoint
+  action: [software_installed, process_create]
+  remote_tool: {not_in_list: approved_remote_tools}
+group_by: device_id
+threshold: 1
+window: 1d

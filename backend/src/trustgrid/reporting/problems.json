@@ -1,0 +1,1195 @@
+{
+ "items": [
+  {
+   "id": "P1",
+   "statement": "Identity is the main way in, and defenders watch it least.",
+   "pillar": "Identity Fabric",
+   "evidence": "About 90% of cases involved identity weaknesses; 65% of initial access was identity-driven.",
+   "status": "done",
+   "features": [
+    {
+     "id": "IDN-05",
+     "name": "Standing admin detection",
+     "sprint": "S1",
+     "status": "done",
+     "tests": 3,
+     "tests_green": 3
+    },
+    {
+     "id": "IDN-07",
+     "name": "MFA coverage & strength report",
+     "sprint": "S1",
+     "status": "done",
+     "tests": 4,
+     "tests_green": 4
+    },
+    {
+     "id": "IDN-08",
+     "name": "Shared & generic account detection",
+     "sprint": "S2",
+     "status": "done",
+     "tests": 3,
+     "tests_green": 3
+    },
+    {
+     "id": "IDN-11",
+     "name": "Identity risk score",
+     "sprint": "S2",
+     "status": "done",
+     "tests": 4,
+     "tests_green": 4
+    },
+    {
+     "id": "IDN-14",
+     "name": "JIT privileged elevation workflow",
+     "sprint": "S5",
+     "status": "done",
+     "tests": 4,
+     "tests_green": 4
+    },
+    {
+     "id": "IDN-15",
+     "name": "Credential reuse across environments",
+     "sprint": "S2",
+     "status": "done",
+     "tests": 3,
+     "tests_green": 3
+    },
+    {
+     "id": "RSP-08",
+     "name": "Out-of-band verification workflow",
+     "sprint": "S5",
+     "status": "done",
+     "tests": 4,
+     "tests_green": 4
+    }
+   ],
+   "feature_count": 7,
+   "features_done": 7,
+   "tests": 25,
+   "tests_green": 25
+  },
+  {
+   "id": "P2",
+   "statement": "MFA and session tokens can be bypassed.",
+   "pillar": "Identity Fabric",
+   "evidence": "Adversary-in-the-middle phishing, token theft and illicit OAuth grants skip MFA.",
+   "status": "done",
+   "features": [
+    {
+     "id": "FND-04",
+     "name": "Application authentication",
+     "sprint": "S1",
+     "status": "done",
+     "tests": 51,
+     "tests_green": 51
+    },
+    {
+     "id": "IDN-07",
+     "name": "MFA coverage & strength report",
+     "sprint": "S1",
+     "status": "done",
+     "tests": 4,
+     "tests_green": 4
+    },
+    {
+     "id": "RSP-02",
+     "name": "Containment adapter interface & mock adapters",
+     "sprint": "S5",
+     "status": "done",
+     "tests": 6,
+     "tests_green": 6
+    },
+    {
+     "id": "RSP-08",
+     "name": "Out-of-band verification workflow",
+     "sprint": "S5",
+     "status": "done",
+     "tests": 4,
+     "tests_green": 4
+    },
+    {
+     "id": "UI-01",
+     "name": "Login & session handling",
+     "sprint": "S1",
+     "status": "done",
+     "tests": 4,
+     "tests_green": 4
+    },
+    {
+     "id": "FND-13",
+     "name": "Account security: passwords, MFA and sessions",
+     "sprint": "S2",
+     "status": "done",
+     "tests": 11,
+     "tests_green": 11
+    },
+    {
+     "id": "FND-16",
+     "name": "Single sign-on (OpenID Connect)",
+     "sprint": "S7",
+     "status": "done",
+     "tests": 4,
+     "tests_green": 4
+    },
+    {
+     "id": "UI-15",
+     "name": "Users, roles and security screens",
+     "sprint": "S2",
+     "status": "done",
+     "tests": 4,
+     "tests_green": 4
+    },
+    {
+     "id": "FND-18",
+     "name": "Sign-in portals",
+     "sprint": "S3",
+     "status": "done",
+     "tests": 4,
+     "tests_green": 4
+    }
+   ],
+   "feature_count": 9,
+   "features_done": 9,
+   "tests": 92,
+   "tests_green": 92
+  },
+  {
+   "id": "P3",
+   "statement": "Cloud permissions are excessive.",
+   "pillar": "Identity Fabric",
+   "evidence": "99% of 680,000 cloud identities had excessive permissions.",
+   "status": "done",
+   "features": [
+    {
+     "id": "FND-05",
+     "name": "Application RBAC",
+     "sprint": "S1",
+     "status": "done",
+     "tests": 18,
+     "tests_green": 18
+    },
+    {
+     "id": "IDN-03",
+     "name": "Stale & dormant account detection",
+     "sprint": "S1",
+     "status": "done",
+     "tests": 4,
+     "tests_green": 4
+    },
+    {
+     "id": "IDN-04",
+     "name": "Excessive permission analysis",
+     "sprint": "S1",
+     "status": "done",
+     "tests": 4,
+     "tests_green": 4
+    },
+    {
+     "id": "IDN-05",
+     "name": "Standing admin detection",
+     "sprint": "S1",
+     "status": "done",
+     "tests": 3,
+     "tests_green": 3
+    },
+    {
+     "id": "IDN-08",
+     "name": "Shared & generic account detection",
+     "sprint": "S2",
+     "status": "done",
+     "tests": 3,
+     "tests_green": 3
+    },
+    {
+     "id": "IDN-10",
+     "name": "Privilege escalation path finder",
+     "sprint": "S2",
+     "status": "done",
+     "tests": 5,
+     "tests_green": 5
+    },
+    {
+     "id": "IDN-11",
+     "name": "Identity risk score",
+     "sprint": "S2",
+     "status": "done",
+     "tests": 4,
+     "tests_green": 4
+    },
+    {
+     "id": "IDN-12",
+     "name": "Orphaned account detection",
+     "sprint": "S2",
+     "status": "done",
+     "tests": 3,
+     "tests_green": 3
+    },
+    {
+     "id": "IDN-14",
+     "name": "JIT privileged elevation workflow",
+     "sprint": "S5",
+     "status": "done",
+     "tests": 4,
+     "tests_green": 4
+    },
+    {
+     "id": "IDN-15",
+     "name": "Credential reuse across environments",
+     "sprint": "S2",
+     "status": "done",
+     "tests": 3,
+     "tests_green": 3
+    },
+    {
+     "id": "UI-04",
+     "name": "Privilege path graph",
+     "sprint": "S2",
+     "status": "done",
+     "tests": 3,
+     "tests_green": 3
+    },
+    {
+     "id": "FND-12",
+     "name": "Application user management",
+     "sprint": "S2",
+     "status": "done",
+     "tests": 8,
+     "tests_green": 8
+    },
+    {
+     "id": "FND-14",
+     "name": "Role and permission model",
+     "sprint": "S2",
+     "status": "done",
+     "tests": 6,
+     "tests_green": 6
+    },
+    {
+     "id": "FND-15",
+     "name": "Organizations and the customer role",
+     "sprint": "S2",
+     "status": "done",
+     "tests": 8,
+     "tests_green": 8
+    },
+    {
+     "id": "UI-15",
+     "name": "Users, roles and security screens",
+     "sprint": "S2",
+     "status": "done",
+     "tests": 4,
+     "tests_green": 4
+    },
+    {
+     "id": "UI-16",
+     "name": "Role-aware app shell and customer view",
+     "sprint": "S3",
+     "status": "done",
+     "tests": 3,
+     "tests_green": 3
+    },
+    {
+     "id": "FND-17",
+     "name": "Enterprise administrator role",
+     "sprint": "S3",
+     "status": "done",
+     "tests": 8,
+     "tests_green": 8
+    },
+    {
+     "id": "FND-18",
+     "name": "Sign-in portals",
+     "sprint": "S3",
+     "status": "done",
+     "tests": 4,
+     "tests_green": 4
+    },
+    {
+     "id": "FND-19",
+     "name": "Enterprise onboarding and platform console",
+     "sprint": "S3",
+     "status": "done",
+     "tests": 4,
+     "tests_green": 4
+    },
+    {
+     "id": "UI-17",
+     "name": "Sign-in portals and platform console",
+     "sprint": "S3",
+     "status": "done",
+     "tests": 9,
+     "tests_green": 9
+    }
+   ],
+   "feature_count": 20,
+   "features_done": 20,
+   "tests": 108,
+   "tests_green": 108
+  },
+  {
+   "id": "P4",
+   "statement": "Machine, AI and shadow identities are unmanaged.",
+   "pillar": "Identity Fabric",
+   "evidence": "Service accounts, API keys and AI agents are over-privileged, long-lived and poorly monitored.",
+   "status": "done",
+   "features": [
+    {
+     "id": "IDN-01",
+     "name": "Identity inventory ingestion",
+     "sprint": "S1",
+     "status": "done",
+     "tests": 3,
+     "tests_green": 3
+    },
+    {
+     "id": "IDN-02",
+     "name": "Identity classification",
+     "sprint": "S1",
+     "status": "done",
+     "tests": 4,
+     "tests_green": 4
+    },
+    {
+     "id": "IDN-06",
+     "name": "Credential age & rotation checker",
+     "sprint": "S1",
+     "status": "done",
+     "tests": 3,
+     "tests_green": 3
+    },
+    {
+     "id": "IDN-11",
+     "name": "Identity risk score",
+     "sprint": "S2",
+     "status": "done",
+     "tests": 4,
+     "tests_green": 4
+    },
+    {
+     "id": "IDN-12",
+     "name": "Orphaned account detection",
+     "sprint": "S2",
+     "status": "done",
+     "tests": 3,
+     "tests_green": 3
+    },
+    {
+     "id": "UI-03",
+     "name": "Identity explorer",
+     "sprint": "S1",
+     "status": "done",
+     "tests": 4,
+     "tests_green": 4
+    }
+   ],
+   "feature_count": 6,
+   "features_done": 6,
+   "tests": 21,
+   "tests_green": 21
+  },
+  {
+   "id": "P5",
+   "statement": "Identity silos hide attacker movement.",
+   "pillar": "Identity Fabric",
+   "evidence": "AD, Okta and cloud IAM each hold part of the picture.",
+   "status": "done",
+   "features": [
+    {
+     "id": "FND-09",
+     "name": "Data import & validation",
+     "sprint": "S1",
+     "status": "done",
+     "tests": 4,
+     "tests_green": 4
+    },
+    {
+     "id": "IDN-01",
+     "name": "Identity inventory ingestion",
+     "sprint": "S1",
+     "status": "done",
+     "tests": 3,
+     "tests_green": 3
+    },
+    {
+     "id": "IDN-09",
+     "name": "Cross-directory identity correlation",
+     "sprint": "S2",
+     "status": "done",
+     "tests": 4,
+     "tests_green": 4
+    },
+    {
+     "id": "UI-03",
+     "name": "Identity explorer",
+     "sprint": "S1",
+     "status": "done",
+     "tests": 4,
+     "tests_green": 4
+    },
+    {
+     "id": "UI-10",
+     "name": "Import wizard",
+     "sprint": "S1",
+     "status": "done",
+     "tests": 3,
+     "tests_green": 3
+    }
+   ],
+   "feature_count": 5,
+   "features_done": 5,
+   "tests": 18,
+   "tests_green": 18
+  },
+  {
+   "id": "P6",
+   "statement": "Defenders cannot match attack speed.",
+   "pillar": "Machine-Speed Response",
+   "evidence": "Fastest quarter of intrusions exfiltrated in 72 minutes (285 in 2024).",
+   "status": "done",
+   "features": [
+    {
+     "id": "TEL-05",
+     "name": "Detection rule engine",
+     "sprint": "S3",
+     "status": "done",
+     "tests": 6,
+     "tests_green": 6
+    },
+    {
+     "id": "TEL-08",
+     "name": "Time-to-exfiltration calculator",
+     "sprint": "S4",
+     "status": "done",
+     "tests": 3,
+     "tests_green": 3
+    },
+    {
+     "id": "RSP-01",
+     "name": "Playbook engine",
+     "sprint": "S5",
+     "status": "done",
+     "tests": 5,
+     "tests_green": 5
+    },
+    {
+     "id": "RSP-02",
+     "name": "Containment adapter interface & mock adapters",
+     "sprint": "S5",
+     "status": "done",
+     "tests": 6,
+     "tests_green": 6
+    },
+    {
+     "id": "RSP-03",
+     "name": "Approval mode & guardrails",
+     "sprint": "S5",
+     "status": "done",
+     "tests": 5,
+     "tests_green": 5
+    },
+    {
+     "id": "RSP-04",
+     "name": "Response audit & rollback",
+     "sprint": "S5",
+     "status": "done",
+     "tests": 3,
+     "tests_green": 3
+    },
+    {
+     "id": "RSP-05",
+     "name": "MTTD / MTTR metrics",
+     "sprint": "S5",
+     "status": "done",
+     "tests": 3,
+     "tests_green": 3
+    },
+    {
+     "id": "RSP-07",
+     "name": "Exposure prioritization",
+     "sprint": "S5",
+     "status": "done",
+     "tests": 3,
+     "tests_green": 3
+    },
+    {
+     "id": "RSP-10",
+     "name": "Live containment adapters (opt-in)",
+     "sprint": "S7",
+     "status": "done",
+     "tests": 4,
+     "tests_green": 4
+    },
+    {
+     "id": "UI-08",
+     "name": "Playbook run & approval console",
+     "sprint": "S5",
+     "status": "done",
+     "tests": 3,
+     "tests_green": 3
+    },
+    {
+     "id": "UI-14",
+     "name": "Guided demo mode",
+     "sprint": "S7",
+     "status": "done",
+     "tests": 2,
+     "tests_green": 2
+    },
+    {
+     "id": "PLT-04",
+     "name": "Scenario replay & detection scoring harness",
+     "sprint": "S4",
+     "status": "done",
+     "tests": 4,
+     "tests_green": 4
+    }
+   ],
+   "feature_count": 12,
+   "features_done": 12,
+   "tests": 47,
+   "tests_green": 47
+  },
+  {
+   "id": "P7",
+   "statement": "AI lowers the skill needed to attack.",
+   "pillar": "Unified Telemetry",
+   "evidence": "AI-written scripts, deepfakes, hyper-personalized lures, AI-assisted extortion.",
+   "status": "done",
+   "features": [
+    {
+     "id": "TEL-14",
+     "name": "AI platform usage monitoring",
+     "sprint": "S5",
+     "status": "done",
+     "tests": 4,
+     "tests_green": 4
+    }
+   ],
+   "feature_count": 1,
+   "features_done": 1,
+   "tests": 4,
+   "tests_green": 4
+  },
+  {
+   "id": "P8",
+   "statement": "AI platforms are a new attack surface.",
+   "pillar": "Unified Telemetry",
+   "evidence": "'Living off the AI land': assistants misused with stolen credentials.",
+   "status": "done",
+   "features": [
+    {
+     "id": "TEL-14",
+     "name": "AI platform usage monitoring",
+     "sprint": "S5",
+     "status": "done",
+     "tests": 4,
+     "tests_green": 4
+    }
+   ],
+   "feature_count": 1,
+   "features_done": 1,
+   "tests": 4,
+   "tests_green": 4
+  },
+  {
+   "id": "P9",
+   "statement": "Organizations cannot see their SaaS and third-party permissions.",
+   "pillar": "Trust Map",
+   "evidence": "SaaS data relevant in 23% of cases; about 100 unknown integrations in one case.",
+   "status": "done",
+   "features": [
+    {
+     "id": "TRM-01",
+     "name": "SaaS / OAuth integration inventory",
+     "sprint": "S2",
+     "status": "done",
+     "tests": 2,
+     "tests_green": 2
+    },
+    {
+     "id": "TRM-02",
+     "name": "Integration ownership & orphan detection",
+     "sprint": "S2",
+     "status": "done",
+     "tests": 3,
+     "tests_green": 3
+    },
+    {
+     "id": "TRM-03",
+     "name": "Dormant integration detection",
+     "sprint": "S2",
+     "status": "done",
+     "tests": 3,
+     "tests_green": 3
+    },
+    {
+     "id": "TRM-04",
+     "name": "Over-scoped OAuth permission analysis",
+     "sprint": "S2",
+     "status": "done",
+     "tests": 3,
+     "tests_green": 3
+    },
+    {
+     "id": "UI-05",
+     "name": "Trust map graph",
+     "sprint": "S2",
+     "status": "done",
+     "tests": 2,
+     "tests_green": 2
+    }
+   ],
+   "feature_count": 5,
+   "features_done": 5,
+   "tests": 13,
+   "tests_green": 13
+  },
+  {
+   "id": "P10",
+   "statement": "A supplier compromise forces every customer to triage at once.",
+   "pillar": "Trust Map",
+   "evidence": "No inventory, no effective-permission view, trusted-channel logs look legitimate.",
+   "status": "done",
+   "features": [
+    {
+     "id": "TRM-01",
+     "name": "SaaS / OAuth integration inventory",
+     "sprint": "S2",
+     "status": "done",
+     "tests": 2,
+     "tests_green": 2
+    },
+    {
+     "id": "TRM-05",
+     "name": "Blast radius calculator",
+     "sprint": "S2",
+     "status": "done",
+     "tests": 4,
+     "tests_green": 4
+    },
+    {
+     "id": "TRM-06",
+     "name": "\"Are we affected?\" vendor-incident query",
+     "sprint": "S3",
+     "status": "done",
+     "tests": 3,
+     "tests_green": 3
+    },
+    {
+     "id": "TRM-10",
+     "name": "Break-glass revocation plan generator",
+     "sprint": "S3",
+     "status": "done",
+     "tests": 3,
+     "tests_green": 3
+    },
+    {
+     "id": "UI-05",
+     "name": "Trust map graph",
+     "sprint": "S2",
+     "status": "done",
+     "tests": 2,
+     "tests_green": 2
+    },
+    {
+     "id": "FND-15",
+     "name": "Organizations and the customer role",
+     "sprint": "S2",
+     "status": "done",
+     "tests": 8,
+     "tests_green": 8
+    },
+    {
+     "id": "FND-17",
+     "name": "Enterprise administrator role",
+     "sprint": "S3",
+     "status": "done",
+     "tests": 8,
+     "tests_green": 8
+    },
+    {
+     "id": "FND-19",
+     "name": "Enterprise onboarding and platform console",
+     "sprint": "S3",
+     "status": "done",
+     "tests": 4,
+     "tests_green": 4
+    },
+    {
+     "id": "UI-17",
+     "name": "Sign-in portals and platform console",
+     "sprint": "S3",
+     "status": "done",
+     "tests": 9,
+     "tests_green": 9
+    }
+   ],
+   "feature_count": 9,
+   "features_done": 9,
+   "tests": 43,
+   "tests_green": 43
+  },
+  {
+   "id": "P11",
+   "statement": "Build and dependency pipelines are exposed.",
+   "pillar": "Trust Map",
+   "evidence": "60%+ of vulnerabilities in transitive libraries; install-time malicious packages; RMM tools in 39% of C2 techniques.",
+   "status": "done",
+   "features": [
+    {
+     "id": "TRM-06",
+     "name": "\"Are we affected?\" vendor-incident query",
+     "sprint": "S3",
+     "status": "done",
+     "tests": 3,
+     "tests_green": 3
+    },
+    {
+     "id": "TRM-07",
+     "name": "SBOM & dependency ingestion",
+     "sprint": "S3",
+     "status": "done",
+     "tests": 4,
+     "tests_green": 4
+    },
+    {
+     "id": "TRM-08",
+     "name": "Vulnerable / malicious package matching",
+     "sprint": "S3",
+     "status": "done",
+     "tests": 3,
+     "tests_green": 3
+    },
+    {
+     "id": "TRM-09",
+     "name": "New-dependency & install-script review",
+     "sprint": "S4",
+     "status": "done",
+     "tests": 3,
+     "tests_green": 3
+    },
+    {
+     "id": "TRM-11",
+     "name": "Remote-access tool inventory & rogue RMM detection",
+     "sprint": "S4",
+     "status": "done",
+     "tests": 3,
+     "tests_green": 3
+    }
+   ],
+   "feature_count": 5,
+   "features_done": 5,
+   "tests": 16,
+   "tests_green": 16
+  },
+  {
+   "id": "P12",
+   "statement": "Preventable gaps enable over 90% of breaches.",
+   "pillar": "Unified Telemetry",
+   "evidence": "Limited visibility, inconsistent controls, excessive identity trust.",
+   "status": "done",
+   "features": [
+    {
+     "id": "FND-06",
+     "name": "Immutable audit log",
+     "sprint": "S1",
+     "status": "done",
+     "tests": 2,
+     "tests_green": 2
+    },
+    {
+     "id": "FND-10",
+     "name": "Synthetic data generator",
+     "sprint": "S0",
+     "status": "done",
+     "tests": 4,
+     "tests_green": 4
+    },
+    {
+     "id": "FND-11",
+     "name": "Real-data mode & privacy controls",
+     "sprint": "S1",
+     "status": "done",
+     "tests": 5,
+     "tests_green": 5
+    },
+    {
+     "id": "IDN-03",
+     "name": "Stale & dormant account detection",
+     "sprint": "S1",
+     "status": "done",
+     "tests": 4,
+     "tests_green": 4
+    },
+    {
+     "id": "TRM-11",
+     "name": "Remote-access tool inventory & rogue RMM detection",
+     "sprint": "S4",
+     "status": "done",
+     "tests": 3,
+     "tests_green": 3
+    },
+    {
+     "id": "TEL-05",
+     "name": "Detection rule engine",
+     "sprint": "S3",
+     "status": "done",
+     "tests": 6,
+     "tests_green": 6
+    },
+    {
+     "id": "TEL-06",
+     "name": "MITRE ATT&CK mapping",
+     "sprint": "S4",
+     "status": "done",
+     "tests": 2,
+     "tests_green": 2
+    },
+    {
+     "id": "TEL-12",
+     "name": "Log source health monitoring",
+     "sprint": "S4",
+     "status": "done",
+     "tests": 3,
+     "tests_green": 3
+    },
+    {
+     "id": "RSP-06",
+     "name": "Incident case management",
+     "sprint": "S5",
+     "status": "done",
+     "tests": 4,
+     "tests_green": 4
+    },
+    {
+     "id": "RSP-07",
+     "name": "Exposure prioritization",
+     "sprint": "S5",
+     "status": "done",
+     "tests": 3,
+     "tests_green": 3
+    },
+    {
+     "id": "RSP-09",
+     "name": "Incident report generator",
+     "sprint": "S6",
+     "status": "done",
+     "tests": 3,
+     "tests_green": 3
+    },
+    {
+     "id": "UI-02",
+     "name": "Executive dashboard",
+     "sprint": "S3",
+     "status": "done",
+     "tests": 3,
+     "tests_green": 3
+    },
+    {
+     "id": "UI-09",
+     "name": "Problem coverage board",
+     "sprint": "S6",
+     "status": "done",
+     "tests": 2,
+     "tests_green": 2
+    },
+    {
+     "id": "UI-12",
+     "name": "Settings & rule management",
+     "sprint": "S6",
+     "status": "done",
+     "tests": 3,
+     "tests_green": 3
+    },
+    {
+     "id": "PLT-04",
+     "name": "Scenario replay & detection scoring harness",
+     "sprint": "S4",
+     "status": "done",
+     "tests": 4,
+     "tests_green": 4
+    },
+    {
+     "id": "TEL-16",
+     "name": "Data collector packs",
+     "sprint": "S3",
+     "status": "done",
+     "tests": 6,
+     "tests_green": 6
+    },
+    {
+     "id": "TEL-17",
+     "name": "Collector engine",
+     "sprint": "S3",
+     "status": "done",
+     "tests": 11,
+     "tests_green": 11
+    },
+    {
+     "id": "UI-18",
+     "name": "Collectors screen",
+     "sprint": "S3",
+     "status": "done",
+     "tests": 7,
+     "tests_green": 7
+    }
+   ],
+   "feature_count": 18,
+   "features_done": 18,
+   "tests": 75,
+   "tests_green": 75
+  },
+  {
+   "id": "P13",
+   "statement": "Telemetry is fragmented.",
+   "pillar": "Unified Telemetry",
+   "evidence": "87% of investigations needed 2+ evidence sources; up to 10.",
+   "status": "done",
+   "features": [
+    {
+     "id": "FND-08",
+     "name": "Common event schema",
+     "sprint": "S0",
+     "status": "done",
+     "tests": 12,
+     "tests_green": 12
+    },
+    {
+     "id": "TEL-01",
+     "name": "Log parsers",
+     "sprint": "S3",
+     "status": "done",
+     "tests": 5,
+     "tests_green": 5
+    },
+    {
+     "id": "TEL-02",
+     "name": "Normalization pipeline",
+     "sprint": "S3",
+     "status": "done",
+     "tests": 4,
+     "tests_green": 4
+    },
+    {
+     "id": "TEL-03",
+     "name": "Entity timeline",
+     "sprint": "S3",
+     "status": "done",
+     "tests": 4,
+     "tests_green": 4
+    },
+    {
+     "id": "TEL-04",
+     "name": "Cross-surface correlation engine",
+     "sprint": "S4",
+     "status": "done",
+     "tests": 4,
+     "tests_green": 4
+    },
+    {
+     "id": "TEL-09",
+     "name": "Alert deduplication & prioritization",
+     "sprint": "S4",
+     "status": "done",
+     "tests": 2,
+     "tests_green": 2
+    },
+    {
+     "id": "TEL-12",
+     "name": "Log source health monitoring",
+     "sprint": "S4",
+     "status": "done",
+     "tests": 3,
+     "tests_green": 3
+    },
+    {
+     "id": "TEL-15",
+     "name": "Read-only live connectors (opt-in)",
+     "sprint": "S7",
+     "status": "done",
+     "tests": 4,
+     "tests_green": 4
+    },
+    {
+     "id": "UI-06",
+     "name": "Timeline viewer",
+     "sprint": "S4",
+     "status": "done",
+     "tests": 3,
+     "tests_green": 3
+    },
+    {
+     "id": "TEL-16",
+     "name": "Data collector packs",
+     "sprint": "S3",
+     "status": "done",
+     "tests": 6,
+     "tests_green": 6
+    },
+    {
+     "id": "TEL-17",
+     "name": "Collector engine",
+     "sprint": "S3",
+     "status": "done",
+     "tests": 11,
+     "tests_green": 11
+    },
+    {
+     "id": "UI-18",
+     "name": "Collectors screen",
+     "sprint": "S3",
+     "status": "done",
+     "tests": 7,
+     "tests_green": 7
+    }
+   ],
+   "feature_count": 12,
+   "features_done": 12,
+   "tests": 65,
+   "tests_green": 65
+  },
+  {
+   "id": "P14",
+   "statement": "Intrusions span many surfaces.",
+   "pillar": "Unified Telemetry",
+   "evidence": "87% span 2+ surfaces, 43% span 4+; browser in 48%.",
+   "status": "done",
+   "features": [
+    {
+     "id": "TEL-01",
+     "name": "Log parsers",
+     "sprint": "S3",
+     "status": "done",
+     "tests": 5,
+     "tests_green": 5
+    },
+    {
+     "id": "TEL-03",
+     "name": "Entity timeline",
+     "sprint": "S3",
+     "status": "done",
+     "tests": 4,
+     "tests_green": 4
+    },
+    {
+     "id": "TEL-04",
+     "name": "Cross-surface correlation engine",
+     "sprint": "S4",
+     "status": "done",
+     "tests": 4,
+     "tests_green": 4
+    },
+    {
+     "id": "TEL-07",
+     "name": "Attack-surface coverage score",
+     "sprint": "S4",
+     "status": "done",
+     "tests": 2,
+     "tests_green": 2
+    },
+    {
+     "id": "TEL-11",
+     "name": "Browser-borne attack indicators",
+     "sprint": "S4",
+     "status": "done",
+     "tests": 3,
+     "tests_green": 3
+    },
+    {
+     "id": "UI-07",
+     "name": "Alerts & incidents views",
+     "sprint": "S5",
+     "status": "done",
+     "tests": 2,
+     "tests_green": 2
+    }
+   ],
+   "feature_count": 6,
+   "features_done": 6,
+   "tests": 20,
+   "tests_green": 20
+  },
+  {
+   "id": "P15",
+   "statement": "Ransomware is no longer the main signal.",
+   "pillar": "Unified Telemetry",
+   "evidence": "Encryption in 78% of extortion cases; backups hit in 26%.",
+   "status": "done",
+   "features": [
+    {
+     "id": "TEL-10",
+     "name": "Extortion & backup-tampering indicators",
+     "sprint": "S4",
+     "status": "done",
+     "tests": 4,
+     "tests_green": 4
+    }
+   ],
+   "feature_count": 1,
+   "features_done": 1,
+   "tests": 4,
+   "tests_green": 4
+  },
+  {
+   "id": "P16",
+   "statement": "Fake employees and candidates bypass hiring and contractor checks.",
+   "pillar": "Identity Fabric",
+   "evidence": "Wagemole (20+ environments), Contagious Interview (10+).",
+   "status": "done",
+   "features": [
+    {
+     "id": "IDN-13",
+     "name": "Hiring & contractor identity risk",
+     "sprint": "S4",
+     "status": "done",
+     "tests": 5,
+     "tests_green": 5
+    },
+    {
+     "id": "RSP-08",
+     "name": "Out-of-band verification workflow",
+     "sprint": "S5",
+     "status": "done",
+     "tests": 4,
+     "tests_green": 4
+    }
+   ],
+   "feature_count": 2,
+   "features_done": 2,
+   "tests": 9,
+   "tests_green": 9
+  },
+  {
+   "id": "P17",
+   "statement": "Hypervisors and edge devices are rarely monitored.",
+   "pillar": "Unified Telemetry",
+   "evidence": "BRICKSTORM hid C2 in encrypted web sessions on virtualization platforms for a year.",
+   "status": "done",
+   "features": [
+    {
+     "id": "TRM-12",
+     "name": "Hypervisor & edge asset inventory",
+     "sprint": "S4",
+     "status": "done",
+     "tests": 3,
+     "tests_green": 3
+    },
+    {
+     "id": "TEL-13",
+     "name": "Hypervisor & edge anomaly detection",
+     "sprint": "S4",
+     "status": "done",
+     "tests": 3,
+     "tests_green": 3
+    }
+   ],
+   "feature_count": 2,
+   "features_done": 2,
+   "tests": 6,
+   "tests_green": 6
+  }
+ ],
+ "as_of": "2026-12-30T19:45:04+00:00",
+ "note": "Green means that our own tests pass, on synthetic data. It does not mean that every attack of this kind is found or stopped, and nobody else has checked it. The counts come from the project's plan on the date shown. A feature can count for more than one problem, so the numbers of all problems together are higher than the number of features."
+}

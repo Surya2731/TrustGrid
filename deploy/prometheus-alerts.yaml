@@ -1,0 +1,74 @@
+# TRUSTGRID Prometheus Alerting Rules (PLT-12)
+# Load this file into Prometheus via `rule_files` alongside a scrape job targeting `/api/v1/metrics`.
+groups:
+  - name: trustgrid-platform-health
+    interval: 30s
+    rules:
+      - alert: TrustGridDatabaseDown
+        expr: trustgrid_db_up == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "TRUSTGRID database probe failed"
+          description: "TRUSTGRID API cannot reach its backing PostgreSQL/SQLite database."
+
+      - alert: TrustGridHighErrorRate
+        expr: |
+          sum(rate(trustgrid_http_requests_total{status=~"5.."}[5m]))
+            / clamp_min(sum(rate(trustgrid_http_requests_total[5m])), 1) > 0.02
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "TRUSTGRID 5xx error rate above 2%"
+          description: "More than 2% of HTTP requests returned 5xx over the last 5 minutes."
+
+      - alert: TrustGridHighLatencyP95
+        expr: |
+          histogram_quantile(
+            0.95,
+            sum(rate(trustgrid_http_request_duration_seconds_bucket[5m])) by (le)
+          ) > 1.0
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "TRUSTGRID API p95 latency above 1s"
+          description: "95th-percentile API latency exceeded 1 second for 10 minutes."
+
+      - alert: TrustGridFailedJobs
+        expr: sum(trustgrid_jobs_total{status="failed"}) > 0
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "TRUSTGRID background jobs have failed"
+          description: "One or more background worker jobs are in failed state."
+
+      - alert: TrustGridBackupOverdue
+        expr: trustgrid_last_backup_age_seconds > 129600
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: "TRUSTGRID encrypted backup is overdue"
+          description: "Last successful managed backup is older than 36 hours."
+
+      - alert: TrustGridBackupRestoreFailed
+        expr: trustgrid_last_backup_restore_ok == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "TRUSTGRID automated backup restore verification failed"
+          description: "The latest throwaway restore check failed; investigate immediately."
+
+      - alert: TrustGridCollectorsFailing
+        expr: trustgrid_collectors_failing > 0
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: "TRUSTGRID telemetry collectors are failing"
+          description: "One or more enabled telemetry collectors reported errors."

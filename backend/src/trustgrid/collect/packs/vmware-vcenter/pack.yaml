@@ -1,0 +1,13 @@
+id: vmware-vcenter
+version: "1.0"
+name: VMware vCenter events
+vendor: VMware
+summary: Sign-ins, virtual machine and permission changes from vCenter.
+parser: vcenter
+collects: [Sign-ins, Virtual machine power and configuration changes, Permission changes]
+how_to_export:
+  - Export the events as JSON, for example with PowerCLI Get-VIEvent and ConvertTo-Json.
+  - Save the file in the collector's inbox.
+interval_minutes: 15
+silent_after_hours: 48
+max_lag_minutes: 1500

@@ -1,0 +1,25 @@
+id: DR-031
+detection_id: DR-031
+name: Many files encrypted by one process
+description: >
+  One program on one host wrote at least 20 different files within ten minutes that all got the
+  same unusual ending: letters and digits at random after that of a document, as in plan.docx.k3x9q,
+  or one that is only used for encrypted files, such as .locked. DR-031B is about all other endings,
+  words and short ones such as .c2pa. Files that keep their names, or get a new
+  name with an ending nobody knows, are missed; so are renames that the log does not record
+  (Sysmon does not) and files on a share written from a computer without a sensor. Somebody who
+  encrypts many documents on purpose looks the same: use "Maintenance windows".
+technique: T1486 Data Encrypted for Impact
+tactic: impact
+sources: [endpoint]
+severity: critical
+type: threshold
+match:
+  action: [file_create, file_rename]
+  odd_ending: {exists: true}
+  actor.name: {not_in_list: maintenance_windows}
+  device_id: {not_in_list: maintenance_windows}
+group_by: odd_ending_by
+distinct: target.id
+threshold: 20
+window: 10m

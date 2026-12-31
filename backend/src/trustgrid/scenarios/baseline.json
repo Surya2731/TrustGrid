@@ -1,0 +1,108 @@
+{
+  "margin": 0.05,
+  "recall": {
+    "SC-01": 1.0,
+    "SC-02": 1.0,
+    "SC-03": 1.0,
+    "SC-04": 1.0,
+    "SC-05": 1.0,
+    "SC-06": 1.0,
+    "SC-07": 1.0,
+    "SC-08": 1.0,
+    "SC-09": 1.0,
+    "SC-10": 1.0,
+    "SC-11": 1.0
+  },
+  "rules": {
+    "SC-01": {
+      "DR-004": "high",
+      "DR-005": "high",
+      "DR-005B": "high",
+      "DR-013B": "high",
+      "DR-030": "high"
+    },
+    "SC-02": {
+      "DR-001": "high",
+      "DR-002": "high",
+      "DR-006": "critical",
+      "DR-010": "high"
+    },
+    "SC-03": {
+      "DR-001": "high",
+      "DR-003": "high",
+      "DR-003B": "low",
+      "DR-008": "high",
+      "DR-021": "high"
+    },
+    "SC-04": {
+      "DR-003": "high",
+      "DR-003B": "low",
+      "DR-010": "high",
+      "DR-014": "high",
+      "DR-014B": "high",
+      "DR-015": "critical",
+      "DR-016": "high",
+      "DR-017": "high",
+      "DR-022": "high",
+      "DR-028": "high",
+      "DR-031": "critical"
+    },
+    "SC-05": {
+      "DR-023": "high",
+      "DR-024": "medium"
+    },
+    "SC-06": {
+      "DR-018": "high",
+      "DR-027": "medium",
+      "DR-027B": "medium",
+      "DR-027C": "medium",
+      "DR-027D": "medium"
+    },
+    "SC-07": {
+      "DR-016B": "high",
+      "DR-017": "high",
+      "DR-019": "high",
+      "DR-020": "high"
+    },
+    "SC-08": {
+      "DR-025": "medium",
+      "DR-026": "high",
+      "DR-026B": "high"
+    },
+    "SC-09": {
+      "DR-001": "high",
+      "DR-009": "critical",
+      "DR-014": "high",
+      "DR-028": "high",
+      "DR-029": "critical"
+    },
+    "SC-10": {
+      "DR-007": "medium",
+      "DR-007B": "medium",
+      "DR-009": "critical",
+      "DR-011": "high",
+      "DR-012": "medium",
+      "DR-013": "high"
+    },
+    "SC-11": {
+      "DR-013B": "high",
+      "DR-014": "high",
+      "DR-014B": "high"
+    }
+  },
+  "false_alarms": {
+    "SC-05": {
+      "DR-023": 1
+    }
+  },
+  "accepted_alerts": {
+    "SC-12": 1
+  },
+  "week": {
+    "SC-12": {
+      "DR-003B": {
+        "low": 1
+      }
+    }
+  }
+}

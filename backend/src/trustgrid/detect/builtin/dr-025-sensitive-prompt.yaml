@@ -1,0 +1,18 @@
+id: DR-025
+detection_id: DR-025
+name: AI assistant asked for credentials or network maps
+description: >
+  Somebody asked an AI assistant for credentials, secrets or a map of the network. The prompt itself
+  is not stored, only its topics, which are worked out by key words when it comes in: a harmless
+  question can carry one and a clever one none.
+technique: T1213 Data from Information Repositories
+tactic: collection
+sources: [ai_platform]
+severity: medium
+type: threshold
+match:
+  action: ai_prompt
+  attributes.prompt_topics: {any_word: [credentials, secrets, network_map], ignore_case: true}
+group_by: actor.id
+threshold: 1
+window: 1h

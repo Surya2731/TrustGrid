@@ -1,0 +1,21 @@
+id: DR-013
+detection_id: DR-013
+name: Bulk download far above normal
+description: >
+  An identity reads far more objects in an hour than it usually does. Compared with that
+  identity's own previous three days, never with other people; an identity with too little
+  history is not judged: it needs 24 hours with activity in the 72 before. A job that peaks every
+  night is not a spike: the hour must also be half again as large as the busiest one before it.
+technique: T1530 Data from Cloud Storage
+tactic: collection
+sources: [cloud_audit, saas_audit]
+severity: high
+type: baseline
+match: {action: [get_object, download, export]}
+group_by: actor.id
+bucket: 1h
+history: 72
+min_history: 24
+sigma: 4
+above_peak: 1.5
+min_count: 50

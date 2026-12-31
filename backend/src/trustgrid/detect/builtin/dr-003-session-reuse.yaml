@@ -1,0 +1,20 @@
+id: DR-003
+detection_id: DR-003
+name: Session used from a second device or country
+description: >
+  The same session identifier seen from two different devices, or in two different countries, within
+  a day: a stolen session cookie. A device or country that the log does not give is unknown, not
+  different. So a cookie replayed in the same country, in a log without devices, is not seen here:
+  DR-003B reports a second address on its own, as a low alert. A person who flies with an open
+  session looks the same as an attack.
+technique: T1550.004 Web Session Cookie
+tactic: lateral_movement
+sources: [idp, saas_audit]
+severity: high
+type: threshold
+onset: fired
+match: {outcome: success, session_id: {exists: true}}
+group_by: session_id
+distinct_any: [device_id, geo.country]
+threshold: 2
+window: 1d

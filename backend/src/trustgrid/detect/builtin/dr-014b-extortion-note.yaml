@@ -1,0 +1,64 @@
+id: DR-014B
+detection_id: DR-014
+name: Extortion note left behind
+description: >
+  A file was created with a name that ransom and extortion notes use. With an exfiltration alert
+  and no encryption (DR-031) it is data-only extortion. It goes by the file name alone: a note with
+  an unusual name, or one sent by mail, is missed.
+technique: T1657 Financial Theft
+tactic: impact
+sources: [endpoint]
+severity: high
+type: threshold
+match:
+  action: file_create
+  target.id:
+    ignore_case: true
+    suffix: [.txt, .html, .htm, .hta, .rtf]
+    contains:
+      - ransom_note
+      - ransom-note
+      - ransomnote
+      - extortion
+      - how_to_decrypt
+      - how to decrypt
+      - how-to-decrypt
+      - how_to_restore_files
+      - how_to_restore_your
+      - how-to-restore-files
+      - how to restore files
+      - how to restore your
+      - how_to_recover_files
+      - how_to_recover_your
+      - how-to-recover-files
+      - how to recover files
+      - how to recover your
+      - how_to_back_files
+      - readme_for_decrypt
+      - read_me_to_decrypt
+      - recover-files
+      - recover_files
+      - files_encrypted
+      - decrypt_instruction
+      - decrypt-instruction
+      - decrypt_my_files
+      - decrypt_your_files
+      - restore_your_files
+      - restore-my-files
+      - recover_your_files
+      - recover-your-files
+      - recover_your_data
+      - recover-your-data
+      - your_files_are
+      - your files are
+      - your_data_is
+      - your_data_was
+      - your_data_has
+      - your data has been
+      - stolen_data
+      - data_stolen
+      - we_have_your_data
+      - pay_or_leak
+group_by: device_id
+threshold: 1
+window: 1d

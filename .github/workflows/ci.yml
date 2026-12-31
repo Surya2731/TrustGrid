@@ -1,0 +1,168 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  UV_PYTHON: "3.12"
+  TRUSTGRID_DATA_DIR: ${{ runner.temp }}/trustgrid-data
+
+jobs:
+  static-and-security:
+    name: Lint, typecheck, docs, and security
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          cache-dependency-glob: "backend/uv.lock"
+      - name: Install backend dependencies
+        working-directory: backend
+        run: uv sync --locked
+      - name: Ruff lint
+        working-directory: backend
+        run: uv run ruff check .
+      - name: Ruff format check
+        working-directory: backend
+        run: uv run ruff format --check .
+      - name: Mypy strict typecheck
+        working-directory: backend
+        run: uv run mypy src
+      - name: Documentation link and heading check
+        run: uv run --quiet scripts/check_docs.py
+      - name: Bandit static security scan
+        working-directory: backend
+        run: uv run bandit -q -r src
+      - name: Repository secret scan
+        run: uv run --quiet scripts/scan_secrets.py
+
+  backend-coverage:
+    name: Backend tests and coverage (>=85%)
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U postgres"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+    env:
+      TRUSTGRID_PG_ADMIN_URL: postgresql://postgres@127.0.0.1:5432/postgres
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          cache-dependency-glob: "backend/uv.lock"
+      - name: Install backend dependencies
+        working-directory: backend
+        run: uv sync --locked
+      - name: Run backend test suite with coverage gate
+        working-directory: backend
+        run: uv run pytest --cov --cov-report=term-missing -m "not performance"
+
+  backend-perf:
+    name: Backend performance and scale suite
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          cache-dependency-glob: "backend/uv.lock"
+      - name: Install backend dependencies
+        working-directory: backend
+        run: uv sync --locked
+      - name: Run performance suite (without coverage tracing)
+        working-directory: backend
+        run: uv run pytest -m performance --no-cov
+
+  frontend-lint-and-test:
+    name: Frontend lint, typecheck, and Vitest (>=80%)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci --legacy-peer-deps
+      - name: ESLint
+        working-directory: frontend
+        run: npx eslint .
+      - name: Prettier check
+        working-directory: frontend
+        run: npx prettier --check .
+      - name: TypeScript build check
+        working-directory: frontend
+        run: npx tsc -b --noEmit
+      - name: Vitest unit and coverage gate
+        working-directory: frontend
+        run: npx vitest run --coverage
+
+  e2e:
+    name: Playwright browser E2E against live backend
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          cache-dependency-glob: "backend/uv.lock"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install backend dependencies
+        working-directory: backend
+        run: uv sync --locked
+      - name: Install frontend dependencies and Playwright Chromium
+        working-directory: frontend
+        run: npm ci --legacy-peer-deps && npx playwright install --with-deps chromium-headless-shell
+      - name: Run Playwright E2E suite
+        working-directory: frontend
+        run: npx playwright test
+
+  containers:
+    name: Docker images and Compose smoke test
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    needs: [static-and-security]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          cache-dependency-glob: "backend/uv.lock"
+      - name: Install backend dependencies
+        working-directory: backend
+        run: uv sync --locked
+      - name: Build and smoke-test Compose stack
+        working-directory: backend
+        run: uv run pytest tests/integration/test_plt_11_containers.py --no-cov -v

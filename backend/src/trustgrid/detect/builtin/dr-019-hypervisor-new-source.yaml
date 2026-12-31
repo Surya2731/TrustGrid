@@ -1,0 +1,24 @@
+id: DR-019
+detection_id: DR-019
+name: Hypervisor sign-in from a new source
+description: >
+  Somebody signed in to a hypervisor from an address, or with an account, that was not used on it
+  in the last 14 days. vCenter does not name the host in
+  a sign-in: there the log source stands for it, so one alert covers all that one vCenter manages.
+  Needs at least three earlier sign-ins to that hypervisor, the first of them
+  three days ago or more; before that it says nothing. An account on "Approved changes" is learned
+  without an alert. Administrators whose address changes often will be reported each time: give
+  them a fixed address or a jump host.
+technique: T1078 Valid Accounts
+tactic: initial_access
+sources: [hypervisor]
+severity: high
+type: first_seen
+match: {source_type: hypervisor, action: login, outcome: success}
+unless:
+  account: {in_list: approved_changes}
+group_by: device_or_source
+fields: [src_ip, account]
+history: 14d
+min_history: 3d
+window: 1h

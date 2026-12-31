@@ -1,0 +1,23 @@
+id: DR-030
+detection_id: DR-030
+name: Dormant integration is active again
+description: >
+  An integration that the inventory calls dormant (unused for longer than the limit, 90 days unless
+  you changed it) did something, and the logs had not seen it for 14 days. The inventory can be old,
+  so the logs must agree: the log source must have been delivering for three days before anything is
+  said. With no integrations imported this rule stays silent.
+technique: T1550 Use Alternate Authentication Material
+tactic: lateral_movement
+sources: [saas_audit]
+severity: high
+type: first_seen
+match:
+  source_type: saas_audit
+  outcome: {not: failure}
+  account: {in_list: dormant_integrations}
+group_by: actor.id
+fields: [actor.id]
+judged_on: source
+history: 14d
+min_history: 3d
+window: 1d

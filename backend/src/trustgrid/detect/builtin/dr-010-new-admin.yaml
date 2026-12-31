@@ -1,0 +1,30 @@
+id: DR-010
+detection_id: DR-010
+name: New account made an administrator without an approved change
+description: >
+  An account was created and given administrator rights within a day, and neither the person who
+  did it nor the new account is on "Approved changes" for that moment. In a cloud log the rights
+  themselves are not known, so there any policy or group given to a brand-new user counts. Elsewhere the words
+  of the role decide: an administrator, root, or the owner of an account or organization. A role with
+  wide rights and a name that does not say so is missed.
+technique: T1136 Create Account
+tactic: persistence
+sources: [idp, cloud_audit]
+severity: high
+type: sequence
+group_by: target.account
+window: 1d
+steps:
+  - name: account created
+    match: {action: [user_lifecycle_create, create_user], outcome: {not: failure}}
+  - name: made an administrator
+    match:
+      - action: user_account_privilege_grant
+        outcome: {not: failure}
+        role_is_admin: {equals: true, or_missing: true}
+        account: {not_in_list: approved_changes}
+        target.account: {not_in_list: approved_changes}
+      - action: [attach_user_policy, put_user_policy, add_user_to_group]
+        outcome: success
+        account: {not_in_list: approved_changes}
+        target.account: {not_in_list: approved_changes}

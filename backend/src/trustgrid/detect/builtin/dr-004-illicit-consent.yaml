@@ -1,0 +1,103 @@
+id: DR-004
+detection_id: DR-004
+name: Risky access granted to an app
+description: >
+  Somebody who is not an administrator gave an app access to mail, files or administration, or
+  anybody gave it to an app that is not in the integration inventory. An account on "Approved
+  changes" is left alone. Who is an administrator and which apps are known comes from your imports:
+  with no identities or no integrations imported, that half of the rule stays silent. An
+  app is known by its exact name. Only scopes that are listed here count, with or without the
+  address of the service in front, so a new or renamed one is missed.
+technique: T1528 Steal Application Access Token
+tactic: credential_access
+sources: [idp, saas_audit]
+severity: high
+type: threshold
+match:
+  - action: [app_oauth2_as_consent_grant, consent_to_application]
+    outcome: {not: failure}
+    scopes:
+      ignore_case: true
+      any_word:
+        - full_access
+        - full_access_as_user
+        - full_access_as_app
+        - mail.read
+        - mail.read.shared
+        - mail.readwrite
+        - mail.send
+        - files.read.all
+        - files.readwrite
+        - files.readwrite.all
+        - sites.read.all
+        - sites.readwrite.all
+        - sites.fullcontrol.all
+        - directory.readwrite.all
+        - directory.accessasuser.all
+        - user.readwrite.all
+        - application.readwrite.all
+        - rolemanagement.readwrite.directory
+        - https://mail.google.com/
+        - https://www.googleapis.com/auth/gmail.readonly
+        - https://www.googleapis.com/auth/gmail.modify
+        - https://www.googleapis.com/auth/gmail.send
+        - https://www.googleapis.com/auth/drive
+        - https://www.googleapis.com/auth/drive.readonly
+        - https://www.googleapis.com/auth/admin.directory.user
+        - https://www.googleapis.com/auth/cloud-platform
+        - repo
+        - admin:org
+        - delete_repo
+        - okta.users.manage
+        - okta.apps.manage
+        - okta.roles.manage
+        - crm.export
+        - crm.write
+        - crm.admin
+    account: {not_in_list: approved_changes}
+    actor.name: {not_in_list: admin_accounts}
+  - action: [app_oauth2_as_consent_grant, consent_to_application]
+    outcome: {not: failure}
+    scopes:
+      ignore_case: true
+      any_word:
+        - full_access
+        - full_access_as_user
+        - full_access_as_app
+        - mail.read
+        - mail.read.shared
+        - mail.readwrite
+        - mail.send
+        - files.read.all
+        - files.readwrite
+        - files.readwrite.all
+        - sites.read.all
+        - sites.readwrite.all
+        - sites.fullcontrol.all
+        - directory.readwrite.all
+        - directory.accessasuser.all
+        - user.readwrite.all
+        - application.readwrite.all
+        - rolemanagement.readwrite.directory
+        - https://mail.google.com/
+        - https://www.googleapis.com/auth/gmail.readonly
+        - https://www.googleapis.com/auth/gmail.modify
+        - https://www.googleapis.com/auth/gmail.send
+        - https://www.googleapis.com/auth/drive
+        - https://www.googleapis.com/auth/drive.readonly
+        - https://www.googleapis.com/auth/admin.directory.user
+        - https://www.googleapis.com/auth/cloud-platform
+        - repo
+        - admin:org
+        - delete_repo
+        - okta.users.manage
+        - okta.apps.manage
+        - okta.roles.manage
+        - crm.export
+        - crm.write
+        - crm.admin
+    account: {not_in_list: approved_changes}
+    target.id: {not_in_list: known_integrations}
+group_by: actor.id
+threshold: 1
+window: 1h

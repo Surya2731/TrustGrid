@@ -1,0 +1,35 @@
+id: entra-audit
+version: "1.0"
+name: Microsoft Entra audit log
+vendor: Microsoft
+summary: Directory changes in Microsoft Entra ID - roles, groups, apps and consent.
+parser: entra_audit
+collects: [Role assignments, Group membership, App consent and credentials, User changes]
+how_to_export:
+  - In the Entra admin center open Monitoring > Audit logs and set the time range.
+  - Choose Download > JSON, or have your log shipper write the events to the collector's inbox.
+interval_minutes: 15
+silent_after_hours: 48
+max_lag_minutes: 180
+api:
+  url: https://graph.microsoft.com/v1.0/auditLogs/directoryAudits
+  hosts: ["graph.microsoft.com"]
+  auth: entra
+  credential_label: Client secret
+  credential_help: From an app registration that has only the AuditLog.Read.All application permission, with admin consent.
+  settings:
+    - name: tenant_id
+      label: Directory (tenant) ID
+      example: 11111111-2222-3333-4444-555555555555
+      pattern: '[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}'
+    - name: client_id
+      label: Application (client) ID
+      example: 66666666-7777-8888-9999-000000000000
+      pattern: '[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}'
+  params:
+    $filter: activityDateTime ge {since} and activityDateTime le {until}
+  paging: next_field
+  next_field: "@odata.nextLink"
+  scopes: [AuditLog.Read.All]
+  read_only_scope: '[A-Za-z-]+\.Read(Basic)?(\.All)?'
+  overlap_minutes: 60

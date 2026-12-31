@@ -1,0 +1,31 @@
+id: PB-005
+name: Hypervisor intrusion
+description: >
+  Somebody is on a hypervisor who should not be. Tells the people who run it and blocks the
+  addresses involved, in both directions. The hypervisor itself is never isolated by a playbook:
+  that would stop every virtual machine on it. Whether to do that is for a person to decide.
+mode: manual
+trigger:
+  incident_severity: [high, critical]
+  surface: hypervisor
+on_error: continue
+steps:
+  - name: Tell the virtualization team
+    action: notify
+    channel: virtualization
+    message: >-
+      Possible intrusion on a hypervisor in ${incident.reference}. Check the virtual machines and
+      snapshots before you change anything.
+  - name: Block where they came from
+    action: block_address
+    target: ${incident.addresses}
+  - name: Block where it connected to
+    action: block_address
+    target: ${incident.destinations}
+  - action: revoke_sessions
+    target: ${incident.actor}
+    when: ${incident.severity} == 'critical'
+  - name: Tell the person on call
+    action: notify
+    channel: on-call
+    message: Decide whether to disconnect the hypervisor in ${incident.reference}.

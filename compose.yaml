@@ -1,0 +1,169 @@
+# TRUSTGRID full-stack container deployment: PostgreSQL + API + Worker + Web (PLT-11).
+#
+# Supply secrets via environment variables or a local .env file (never commit real secrets).
+# See .env.compose.example for the required variables.
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-trustgrid}
+      POSTGRES_USER: ${POSTGRES_USER:-trustgrid}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-trustgrid} -d ${POSTGRES_DB:-trustgrid}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    security_opt:
+      - no-new-privileges:true
+
+  migrate:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    restart: "no"
+    command: ["python", "-m", "trustgrid.db.migrate", "upgrade"]
+    environment:
+      TRUSTGRID_ENV: ${TRUSTGRID_ENV:-prod}
+      TRUSTGRID_DB_URL: postgresql://${POSTGRES_USER:-trustgrid}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-trustgrid}
+      TRUSTGRID_JWT_SECRET: ${TRUSTGRID_JWT_SECRET:?Set TRUSTGRID_JWT_SECRET (at least 32 characters)}
+      TRUSTGRID_MFA_ENCRYPTION_KEY: ${TRUSTGRID_MFA_ENCRYPTION_KEY:?Set TRUSTGRID_MFA_ENCRYPTION_KEY (Fernet key)}
+    depends_on:
+      db:
+        condition: service_healthy
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    restart: unless-stopped
+    environment:
+      TRUSTGRID_ENV: ${TRUSTGRID_ENV:-prod}
+      TRUSTGRID_DB_URL: postgresql://${POSTGRES_USER:-trustgrid}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-trustgrid}
+      TRUSTGRID_JWT_SECRET: ${TRUSTGRID_JWT_SECRET:?Set TRUSTGRID_JWT_SECRET (at least 32 characters)}
+      TRUSTGRID_MFA_ENCRYPTION_KEY: ${TRUSTGRID_MFA_ENCRYPTION_KEY:?Set TRUSTGRID_MFA_ENCRYPTION_KEY (Fernet key)}
+      TRUSTGRID_WORKER_MODE: external
+      TRUSTGRID_ALLOWED_ORIGINS: ${TRUSTGRID_ALLOWED_ORIGINS:-http://localhost:8080}
+      TRUSTGRID_DATA_DIR: /data
+    volumes:
+      - tgdata:/data
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile.worker
+    restart: unless-stopped
+    environment:
+      TRUSTGRID_ENV: ${TRUSTGRID_ENV:-prod}
+      TRUSTGRID_DB_URL: postgresql://${POSTGRES_USER:-trustgrid}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-trustgrid}
+      TRUSTGRID_JWT_SECRET: ${TRUSTGRID_JWT_SECRET:?Set TRUSTGRID_JWT_SECRET (at least 32 characters)}
+      TRUSTGRID_MFA_ENCRYPTION_KEY: ${TRUSTGRID_MFA_ENCRYPTION_KEY:?Set TRUSTGRID_MFA_ENCRYPTION_KEY (Fernet key)}
+      TRUSTGRID_WORKER_MODE: external
+      TRUSTGRID_DATA_DIR: /data
+    volumes:
+      - tgdata:/data
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    restart: unless-stopped
+    ports:
+      - "${TRUSTGRID_WEB_PORT:-8080}:8080"
+    depends_on:
+      api:
+        condition: service_healthy
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /var/cache/nginx
+    security_opt:
+      - no-new-privileges:true
+
+  # Optional Phase 3 scale stack: `docker compose --profile scale up`
+  clickhouse:
+    image: clickhouse/clickhouse-server:24.8-alpine
+    profiles: ["scale"]
+    restart: unless-stopped
+    environment:
+      CLICKHOUSE_DB: ${TRUSTGRID_CLICKHOUSE_DATABASE:-trustgrid}
+      CLICKHOUSE_USER: ${TRUSTGRID_CLICKHOUSE_USER:-trustgrid_app}
+      CLICKHOUSE_PASSWORD: ${TRUSTGRID_CLICKHOUSE_PASSWORD:-}
+    volumes:
+      - chdata:/var/lib/clickhouse
+      - ./deploy/clickhouse-init.sql:/docker-entrypoint-initdb.d/01-trustgrid.sql:ro
+    security_opt:
+      - no-new-privileges:true
+
+  minio:
+    image: minio/minio:RELEASE.2024-11-07T00-52-20Z
+    profiles: ["scale"]
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${TRUSTGRID_S3_ACCESS_KEY_ID:-}
+      MINIO_ROOT_PASSWORD: ${TRUSTGRID_S3_SECRET_ACCESS_KEY:-}
+    volumes:
+      - miniodata:/data
+    security_opt:
+      - no-new-privileges:true
+
+  redpanda:
+    image: redpandadata/redpanda:v24.2.8
+    profiles: ["scale", "cluster"]
+    restart: unless-stopped
+    command:
+      - redpanda
+      - start
+      - --overprovisioned
+      - --smp
+      - "1"
+      - --memory
+      - 512M
+      - --kafka-addr
+      - internal://0.0.0.0:9092
+      - --advertise-kafka-addr
+      - internal://redpanda:9092
+      - --pandaproxy-addr
+      - internal://0.0.0.0:8082
+      - --advertise-pandaproxy-addr
+      - internal://redpanda:8082
+    volumes:
+      - rpdata:/var/lib/redpanda/data
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  pgdata:
+  tgdata:
+  chdata:
+  miniodata:
+  rpdata:

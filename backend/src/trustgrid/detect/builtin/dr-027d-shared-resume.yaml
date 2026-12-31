@@ -1,0 +1,18 @@
+id: DR-027D
+detection_id: DR-027
+name: Two people registered with the same resume
+description: >
+  Two or more candidates or contractors with different references were registered with the same
+  resume text within 14 days. This is a reason for a person to look, not a verdict.
+  People registered further apart are compared on the People page, not here.
+technique: T1656 Impersonation
+tactic: defense_evasion
+sources: [hr]
+severity: medium
+type: threshold
+onset: fired
+match: {action: person_registered, attributes.resume_fingerprint: {exists: true}}
+group_by: attributes.resume_fingerprint
+distinct: target.id
+threshold: 2
+window: 14d

@@ -1,0 +1,24 @@
+id: DR-013B
+detection_id: DR-013
+name: Mass export far above normal
+description: >
+  An account read or exported at least three times as many records in a day as on its busiest day
+  of the last two weeks. It fires as soon as the day passes that mark. Needs three days with
+  exports in the 14 before: an account that never exported anything is not judged, and neither is
+  anybody during the first three days of a new log source.
+technique: T1567 Exfiltration Over Web Service
+tactic: exfiltration
+sources: [saas_audit]
+severity: high
+type: baseline
+match:
+  source_type: saas_audit
+  action: [bulk_export, crm_records_read, export, download]
+group_by: actor.id
+sum: attributes.records
+bucket: 1d
+history: 14
+min_history: 3
+sigma: 4
+above_peak: 3
+min_count: 10000

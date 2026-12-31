@@ -1,0 +1,40 @@
+id: DR-023
+detection_id: DR-023
+name: Package install script starts a shell or connects out
+description: >
+  While a package was being installed in a build, its script started a shell or connected to a place
+  that is not on "Approved registries". One alert per package, however many builds it ran in. Some
+  honest packages fetch a program from their own site: add that site to the list.
+technique: T1195 Supply Chain Compromise
+tactic: initial_access
+sources: [build]
+severity: high
+type: threshold
+match:
+  - action: package_install_script
+    attributes.spawned_process:
+      file_name:
+        - sh
+        - bash
+        - zsh
+        - dash
+        - cmd
+        - cmd.exe
+        - powershell
+        - powershell.exe
+        - pwsh
+        - pwsh.exe
+        - curl
+        - curl.exe
+        - wget
+        - nc
+        - osascript
+  - action: package_install_script
+    attributes.spawned_process:
+      prefix: ["sh -", "bash -", "/bin/sh -", "/bin/bash -", "cmd /", "cmd.exe /", "powershell"]
+      ignore_case: true
+  - action: package_install_script
+    attributes.destination: {not_in_list: approved_registries}
+group_by: target.id
+threshold: 1
+window: 1d

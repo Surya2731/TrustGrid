@@ -1,0 +1,24 @@
+# Local tools and environments
+.tools/
+.venv/
+node_modules/
+
+# Private and generated
+data/*
+!data/.gitkeep
+backups/*
+!backups/.gitkeep
+.env
+*.db
+
+# Caches and build output
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+.hypothesis/

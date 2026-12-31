@@ -1,0 +1,17 @@
+id: trustgrid-json
+version: "1.0"
+name: TRUSTGRID JSON
+vendor: Any
+summary: One JSON object per line, for a source without a pack of its own - help desk, AI platform, build system, HR, hypervisor network.
+parser: trustgrid_json
+collects: [Help desk resets, AI prompts (hashed and redacted), Build steps and new dependencies, HR registrations, Hypervisor connections]
+how_to_export:
+  - Have the source, or a small script beside it, write one JSON object per line.
+  - Each needs ts, source_type (helpdesk, ai_platform, build, hr, hypervisor, ...), action and actor.id. Optional are actor.type, target.type, target.id, outcome, src_ip, device_id, session_id, geo.country and attributes.
+  - An AI prompt goes in attributes.prompt. It is hashed and cut to a redacted snippet when it is read, and never stored.
+  - Use one collector for each source, so that a quiet one is noticed.
+  - Save the file in the collector's inbox.
+file_types: [.ndjson, .jsonl, .json, .log]
+interval_minutes: 15
+silent_after_hours: 72
+max_lag_minutes: 1500

@@ -1,0 +1,29 @@
+id: okta
+version: "1.0"
+name: Okta System Log
+vendor: Okta
+summary: Sign-ins, MFA prompts, session and administrator activity from Okta.
+parser: okta
+collects: [Sign-ins and failures, MFA challenges, Session starts, Admin role and app changes]
+how_to_export:
+  - In the Okta Admin Console open Reports > System Log and choose a time range.
+  - Download the events as JSON, or have your log shipper write them to the collector's inbox.
+interval_minutes: 15
+silent_after_hours: 24
+max_lag_minutes: 60
+api:
+  url: https://{domain}/api/v1/logs
+  hosts: ["*.okta.com", "*.oktapreview.com", "*.okta-emea.com"]
+  auth: ssws
+  credential_label: API token
+  credential_help: Create it while signed in as a Read-Only Administrator. A token can do whatever the account that made it can.
+  settings:
+    - name: domain
+      label: Okta domain
+      example: acme.okta.com
+      pattern: '[a-z0-9][a-z0-9-]{0,62}\.(okta|oktapreview|okta-emea)\.com'
+  params: {since: "{since}", until: "{until}", sortOrder: ASCENDING, limit: "1000"}
+  paging: link_header
+  scopes: [okta.logs.read]
+  read_only_scope: 'okta\.[A-Za-z]+\.read'
+  overlap_minutes: 10

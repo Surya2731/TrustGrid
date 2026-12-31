@@ -1,0 +1,34 @@
+id: DR-014
+detection_id: DR-014
+name: Archive created, then a large upload
+description: >
+  An account made an archive and within four hours sent more than 100 MB through the proxy, in one
+  upload or many, to places that are not on "Trusted domains". Add your own domains and the services
+  you send files to, or an ordinary large share of a zip file is reported. The proxy must log the
+  user's name and the bytes sent. An archive made by the system account is not tied to anybody and
+  is missed, and so is an upload that does not go through the proxy.
+technique: T1560 Archive Collected Data / T1567 Exfiltration Over Web Service
+tactic: exfiltration
+sources: [endpoint, proxy]
+severity: high
+type: sequence
+group_by: account
+window: 4h
+threshold: 104857600
+steps:
+  - name: archive created
+    match:
+      - action: file_create
+        target.id:
+          suffix: [.zip, .7z, .rar, .tar, .tgz, .tar.gz, .tar.zst, .cab, .7z.001, .zip.001]
+          ignore_case: true
+      - action: process_create
+        makes_archive: {exists: true}
+  - name: large upload
+    match:
+      source_type: proxy
+      action: [put, post, patch, connect]
+      outcome: {not: failure}
+      attributes.domain: {not_in_list: trusted_domains, or_missing: true}
+      actor.name: {not_in_list: maintenance_windows}
+    sum: attributes.bytes_sent

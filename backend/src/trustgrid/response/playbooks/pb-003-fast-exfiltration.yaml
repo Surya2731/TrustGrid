@@ -1,0 +1,24 @@
+id: PB-003
+name: Isolate a host under fast attack
+description: >
+  Data is leaving, which in fast attacks takes less than 72 minutes, or files are being encrypted.
+  Isolates the hosts first and ends the sessions of the accounts involved. The network connection
+  of an isolated host is closed, except to the people who examine it.
+mode: auto
+trigger:
+  incident_severity: [high, critical]
+  rule: [DR-013, DR-013B, DR-014, DR-029, DR-031]
+  label: [fast_exfiltration, data_extortion, ransomware]
+on_error: continue
+steps:
+  - action: isolate_host
+    target: ${incident.hosts}
+    timeout: 60s
+  - action: revoke_sessions
+    target: ${incident.actors}
+  - action: disable_account
+    target: ${incident.actor}
+    when: ${incident.labels} in ['fast_exfiltration', 'data_extortion', 'ransomware']
+  - action: notify
+    channel: on-call
+    message: Find out what left in ${incident.reference} before anything is rebuilt.

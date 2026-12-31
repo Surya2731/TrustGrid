@@ -1,0 +1,26 @@
+id: DR-031B
+detection_id: DR-031
+name: One program gave many kinds of files the same new ending
+description: >
+  One program on one host wrote at least 20 different files of five or more kinds (documents,
+  tables, pictures, databases) within ten minutes that all got the same unknown ending, as in
+  plan.docx.royal and photo.jpg.royal. DR-031 looks at endings that no honest job would choose; this
+  one is for the others, which some do. A job that marks its files handles one or two kinds, and the
+  usual marks, such as .processed or .done, never count. DR-031C is for fewer kinds and many more
+  files.
+technique: T1486 Data Encrypted for Impact
+tactic: impact
+sources: [endpoint]
+severity: high
+type: threshold
+match:
+  action: [file_create, file_rename]
+  word_ending_by: {exists: true}
+  actor.name: {not_in_list: maintenance_windows}
+  device_id: {not_in_list: maintenance_windows}
+group_by: word_ending_by
+distinct: document_kind
+threshold: 5
+also_distinct: target.id
+also_threshold: 20
+window: 10m

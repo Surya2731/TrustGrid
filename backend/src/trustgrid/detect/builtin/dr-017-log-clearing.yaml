@@ -1,0 +1,24 @@
+id: DR-017
+detection_id: DR-017
+name: Logs cleared or deleted
+description: >
+  Cloud log groups or streams deleted, or the event log of a computer or hypervisor cleared, which
+  removes the record of what happened.
+technique: T1070 Indicator Removal
+tactic: defense_evasion
+sources: [cloud_audit, endpoint, hypervisor]
+severity: high
+type: threshold
+match:
+  - {action: [delete_log_group, delete_log_stream], outcome: success}
+  - {action: event_log_cleared, outcome: {not: failure}}
+  - action: process_create
+    command:
+      contains_all:
+        - ["wevtutil ", " cl "]
+        - ["wevtutil ", " clear-log "]
+        - [clear-eventlog]
+        - [remove-eventlog]
+group_by: actor.id
+threshold: 1
+window: 1h

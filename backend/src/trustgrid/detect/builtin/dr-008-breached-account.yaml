@@ -1,0 +1,20 @@
+id: DR-008
+detection_id: DR-008
+name: Sign-in with a breached account
+description: >
+  A successful sign-in by an account on the reference list "Breached accounts". One alert for as
+  long as it goes on signing in every day. Take the account off the list, or give the entry an end
+  time, once its password was changed. The list is kept by people and starts empty: with nothing on
+  it this rule stays silent.
+technique: T1078 Valid Accounts
+tactic: initial_access
+sources: [idp]
+severity: high
+type: threshold
+match:
+  action: login
+  outcome: success
+  account: {in_list: breached_accounts}
+group_by: actor.id
+threshold: 1
+window: 1d

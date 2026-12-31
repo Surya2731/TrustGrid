@@ -1,0 +1,1470 @@
+{
+  "schema_version": 1,
+  "version": "2026-12-25",
+  "source": "https://osv.dev (each entry checked against its record there)",
+  "advisories": [
+    {
+      "id": "GHSA-2g68-c3qc-8985",
+      "aliases": [
+        "CVE-2024-34069",
+        "PYSEC-2026-2043"
+      ],
+      "published": "2024-05-06T14:21:27Z",
+      "modified": "2026-11-18T00:45:13.752437127Z",
+      "summary": "Werkzeug debugger vulnerable to remote execution when interacting with attacker controlled domain",
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "werkzeug"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "3.0.3"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://osv.dev/vulnerability/GHSA-2g68-c3qc-8985"
+        }
+      ],
+      "database_specific": {
+        "severity": "HIGH",
+        "kind": "vulnerable"
+      }
+    },
+    {
+      "id": "GHSA-2gwj-7jmv-h26r",
+      "aliases": [
+        "BIT-django-2022-28346",
+        "CVE-2022-28346",
+        "PYSEC-2022-190"
+      ],
+      "published": "2022-04-13T00:00:33Z",
+      "modified": "2025-02-21T05:41:10.759178Z",
+      "summary": "SQL Injection in Django",
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "django"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "2.2"
+                },
+                {
+                  "fixed": "2.2.28"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "django"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "3.2"
+                },
+                {
+                  "fixed": "3.2.13"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "django"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "4.0"
+                },
+                {
+                  "fixed": "4.0.4"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://osv.dev/vulnerability/GHSA-2gwj-7jmv-h26r"
+        }
+      ],
+      "database_specific": {
+        "severity": "CRITICAL",
+        "kind": "vulnerable"
+      }
+    },
+    {
+      "id": "GHSA-34jh-p97f-mpxf",
+      "aliases": [
+        "CVE-2024-37891",
+        "PYSEC-2026-1995"
+      ],
+      "published": "2024-06-17T21:37:20Z",
+      "modified": "2026-09-10T03:50:14.811193644Z",
+      "summary": "urllib3's Proxy-Authorization request header isn't stripped during cross-origin redirects",
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "urllib3"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.26.19"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "urllib3"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "2.0.0"
+                },
+                {
+                  "fixed": "2.2.2"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://osv.dev/vulnerability/GHSA-34jh-p97f-mpxf"
+        }
+      ],
+      "database_specific": {
+        "severity": "MODERATE",
+        "kind": "vulnerable"
+      }
+    },
+    {
+      "id": "GHSA-35jh-r3h4-6jhm",
+      "aliases": [
+        "CVE-2021-23337"
+      ],
+      "published": "2021-05-06T16:05:51Z",
+      "modified": "2026-10-17T02:55:38.085813876Z",
+      "summary": "Command Injection in lodash",
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "lodash"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "4.17.21"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "lodash-es"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "4.17.21"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "lodash.template"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "last_affected": "4.5.0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "lodash-template"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "last_affected": "1.0.0"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://osv.dev/vulnerability/GHSA-35jh-r3h4-6jhm"
+        }
+      ],
+      "database_specific": {
+        "severity": "HIGH",
+        "kind": "vulnerable"
+      }
+    },
+    {
+      "id": "GHSA-3f63-hfp8-52jq",
+      "aliases": [
+        "BIT-pillow-2023-50447",
+        "CVE-2023-50447",
+        "PYSEC-2026-457"
+      ],
+      "published": "2024-01-19T21:30:35Z",
+      "modified": "2026-11-16T16:00:03.921637046Z",
+      "summary": "Arbitrary Code Execution in Pillow",
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "pillow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "10.2.0"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://osv.dev/vulnerability/GHSA-3f63-hfp8-52jq"
+        }
+      ],
+      "database_specific": {
+        "severity": "CRITICAL",
+        "kind": "vulnerable"
+      }
+    },
+    {
+      "id": "GHSA-3h5v-q93c-6h6q",
+      "aliases": [
+        "CVE-2024-37890"
+      ],
+      "published": "2024-06-17T19:09:10Z",
+      "modified": "2026-09-10T03:50:14.788589634Z",
+      "summary": "ws affected by a DoS when handling a request with many HTTP headers",
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "ws"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "2.1.0"
+                },
+                {
+                  "fixed": "5.2.4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "ws"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "6.0.0"
+                },
+                {
+                  "fixed": "6.2.3"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "ws"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "7.0.0"
+                },
+                {
+                  "fixed": "7.5.10"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "ws"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "8.0.0"
+                },
+                {
+                  "fixed": "8.17.1"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://osv.dev/vulnerability/GHSA-3h5v-q93c-6h6q"
+        }
+      ],
+      "database_specific": {
+        "severity": "HIGH",
+        "kind": "vulnerable"
+      }
+    },
+    {
+      "id": "GHSA-4x49-vf9v-38px",
+      "aliases": [
+        "CVE-2025-59144",
+        "GHSA-8mgj-vmr8-frr6",
+        "MAL-2025-46974"
+      ],
+      "published": "2025-09-15T21:30:55Z",
+      "modified": "2025-09-16T06:44:36.384185Z",
+      "summary": "debug@4.4.2 contains malware after npm account takeover",
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "debug"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "4.4.2"
+                },
+                {
+                  "fixed": "4.4.3"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://osv.dev/vulnerability/GHSA-4x49-vf9v-38px"
+        }
+      ],
+      "database_specific": {
+        "severity": "HIGH",
+        "kind": "malicious"
+      }
+    },
+    {
+      "id": "GHSA-5h86-8mv2-jq9f",
+      "aliases": [
+        "CVE-2024-23334",
+        "PYSEC-2024-24"
+      ],
+      "published": "2024-01-29T22:31:03Z",
+      "modified": "2026-09-10T03:50:04.835842803Z",
+      "summary": "aiohttp is vulnerable to directory traversal",
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "aiohttp"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "1.0.5"
+                },
+                {
+                  "fixed": "3.9.2"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://osv.dev/vulnerability/GHSA-5h86-8mv2-jq9f"
+        }
+      ],
+      "database_specific": {
+        "severity": "HIGH",
+        "kind": "vulnerable"
+      }
+    },
+    {
+      "id": "GHSA-8q59-q68h-6hv4",
+      "aliases": [
+        "CVE-2020-14343",
+        "PYSEC-2021-142"
+      ],
+      "published": "2021-03-25T21:26:26Z",
+      "modified": "2026-02-04T03:33:10.792778Z",
+      "summary": "Improper Input Validation in PyYAML",
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "pyyaml"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "5.4"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://osv.dev/vulnerability/GHSA-8q59-q68h-6hv4"
+        }
+      ],
+      "database_specific": {
+        "severity": "CRITICAL",
+        "kind": "vulnerable"
+      }
+    },
+    {
+      "id": "GHSA-9c47-m6qq-7p4h",
+      "aliases": [
+        "CVE-2022-46175"
+      ],
+      "published": "2022-12-29T01:51:03Z",
+      "modified": "2026-09-10T03:49:56.250129993Z",
+      "summary": "Prototype Pollution in JSON5 via Parse Method",
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "json5"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "2.0.0"
+                },
+                {
+                  "fixed": "2.2.2"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "json5"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.0.2"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://osv.dev/vulnerability/GHSA-9c47-m6qq-7p4h"
+        }
+      ],
+      "database_specific": {
+        "severity": "HIGH",
+        "kind": "vulnerable"
+      }
+    },
+    {
+      "id": "GHSA-c2qf-rxjj-qqgw",
+      "aliases": [
+        "CVE-2022-25883"
+      ],
+      "published": "2023-06-21T06:30:28Z",
+      "modified": "2026-09-10T03:50:02.224637541Z",
+      "summary": "semver vulnerable to Regular Expression Denial of Service",
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "semver"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "7.0.0"
+                },
+                {
+                  "fixed": "7.5.2"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "semver"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "6.0.0"
+                },
+                {
+                  "fixed": "6.3.1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "semver"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "2.0.0-alpha"
+                },
+                {
+                  "fixed": "5.7.2"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://osv.dev/vulnerability/GHSA-c2qf-rxjj-qqgw"
+        }
+      ],
+      "database_specific": {
+        "severity": "HIGH",
+        "kind": "vulnerable"
+      }
+    },
+    {
+      "id": "GHSA-grv7-fg5c-xmjg",
+      "aliases": [
+        "CVE-2024-4068"
+      ],
+      "published": "2024-05-14T18:30:54Z",
+      "modified": "2026-09-10T03:50:00.374713008Z",
+      "summary": "Uncontrolled resource consumption in braces",
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "braces"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "3.0.3"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://osv.dev/vulnerability/GHSA-grv7-fg5c-xmjg"
+        }
+      ],
+      "database_specific": {
+        "severity": "HIGH",
+        "kind": "vulnerable"
+      }
+    },
+    {
+      "id": "GHSA-h5c8-rqwp-cp95",
+      "aliases": [
+        "CVE-2024-22195",
+        "PYSEC-2026-1473"
+      ],
+      "published": "2024-01-11T15:20:48Z",
+      "modified": "2026-09-10T03:50:00.236017440Z",
+      "summary": "Jinja vulnerable to HTML attribute injection when passing user input as keys to xmlattr filter",
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "jinja2"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "3.1.3"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://osv.dev/vulnerability/GHSA-h5c8-rqwp-cp95"
+        }
+      ],
+      "database_specific": {
+        "severity": "MODERATE",
+        "kind": "vulnerable"
+      }
+    },
+    {
+      "id": "GHSA-hrpp-h998-j3pp",
+      "aliases": [
+        "CVE-2022-24999"
+      ],
+      "published": "2022-11-27T00:30:50Z",
+      "modified": "2025-04-29T15:41:43Z",
+      "summary": "qs vulnerable to Prototype Pollution",
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "qs"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "6.10.0"
+                },
+                {
+                  "fixed": "6.10.3"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "qs"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "6.9.0"
+                },
+                {
+                  "fixed": "6.9.7"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "qs"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "6.8.0"
+                },
+                {
+                  "fixed": "6.8.3"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "qs"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "6.7.0"
+                },
+                {
+                  "fixed": "6.7.3"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "qs"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "6.6.0"
+                },
+                {
+                  "fixed": "6.6.1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "qs"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "6.5.0"
+                },
+                {
+                  "fixed": "6.5.3"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "qs"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "6.4.0"
+                },
+                {
+                  "fixed": "6.4.1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "qs"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "6.3.0"
+                },
+                {
+                  "fixed": "6.3.3"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "qs"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "6.2.4"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://osv.dev/vulnerability/GHSA-hrpp-h998-j3pp"
+        }
+      ],
+      "database_specific": {
+        "severity": "HIGH",
+        "kind": "vulnerable"
+      }
+    },
+    {
+      "id": "GHSA-j8r2-6x86-q33q",
+      "aliases": [
+        "CVE-2023-32681",
+        "PYSEC-2023-74"
+      ],
+      "published": "2023-05-22T20:36:32Z",
+      "modified": "2026-09-10T03:50:01.756149727Z",
+      "summary": "Unintended leak of Proxy-Authorization header in requests",
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "requests"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "2.3.0"
+                },
+                {
+                  "fixed": "2.31.0"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://osv.dev/vulnerability/GHSA-j8r2-6x86-q33q"
+        }
+      ],
+      "database_specific": {
+        "severity": "MODERATE",
+        "kind": "vulnerable"
+      }
+    },
+    {
+      "id": "GHSA-jfhm-5ghh-2f97",
+      "aliases": [
+        "CVE-2023-49083",
+        "PYSEC-2023-254"
+      ],
+      "published": "2023-11-28T20:46:46Z",
+      "modified": "2026-09-10T03:49:59.095260608Z",
+      "summary": "cryptography vulnerable to NULL-dereference when loading PKCS7 certificates",
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "cryptography"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "3.1"
+                },
+                {
+                  "fixed": "41.0.6"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://osv.dev/vulnerability/GHSA-jfhm-5ghh-2f97"
+        }
+      ],
+      "database_specific": {
+        "severity": "MODERATE",
+        "kind": "vulnerable"
+      }
+    },
+    {
+      "id": "GHSA-mh6f-8j2x-4483",
+      "aliases": [],
+      "published": "2018-11-26T23:58:21Z",
+      "modified": "2021-09-15T20:08:26Z",
+      "summary": "Critical severity vulnerability that affects event-stream and flatmap-stream",
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "event-stream"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "3.3.6"
+                },
+                {
+                  "fixed": "4.0.0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "flatmap-stream"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://osv.dev/vulnerability/GHSA-mh6f-8j2x-4483"
+        }
+      ],
+      "database_specific": {
+        "severity": "CRITICAL",
+        "kind": "malicious"
+      }
+    },
+    {
+      "id": "GHSA-pjwm-rvh2-c87w",
+      "aliases": [
+        "CVE-2021-4229"
+      ],
+      "published": "2021-10-22T20:38:14Z",
+      "modified": "2026-07-15T22:30:43.045853758Z",
+      "summary": "Embedded malware in ua-parser-js",
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "ua-parser-js"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0.7.29"
+                },
+                {
+                  "fixed": "0.7.30"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "ua-parser-js"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0.8.0"
+                },
+                {
+                  "fixed": "0.8.1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "ua-parser-js"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.0.0"
+                },
+                {
+                  "fixed": "1.0.1"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://osv.dev/vulnerability/GHSA-pjwm-rvh2-c87w"
+        }
+      ],
+      "database_specific": {
+        "severity": "HIGH",
+        "kind": "malicious"
+      }
+    },
+    {
+      "id": "GHSA-w3h3-4rj7-4ph4",
+      "aliases": [
+        "CVE-2024-1135",
+        "PYSEC-2026-1434"
+      ],
+      "published": "2024-04-16T00:30:32Z",
+      "modified": "2026-09-10T03:50:00.309108086Z",
+      "summary": "Request smuggling leading to endpoint restriction bypass in Gunicorn",
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "gunicorn"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "22.0.0"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://osv.dev/vulnerability/GHSA-w3h3-4rj7-4ph4"
+        }
+      ],
+      "database_specific": {
+        "severity": "HIGH",
+        "kind": "vulnerable"
+      }
+    },
+    {
+      "id": "GHSA-wf5p-g6vw-rhxx",
+      "aliases": [
+        "CVE-2023-45857"
+      ],
+      "published": "2023-11-08T21:30:37Z",
+      "modified": "2026-09-10T03:49:47.742398623Z",
+      "summary": "Axios Cross-Site Request Forgery Vulnerability",
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "axios"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.0.0"
+                },
+                {
+                  "fixed": "1.6.0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "axios"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0.8.1"
+                },
+                {
+                  "fixed": "0.28.0"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://osv.dev/vulnerability/GHSA-wf5p-g6vw-rhxx"
+        }
+      ],
+      "database_specific": {
+        "severity": "MODERATE",
+        "kind": "vulnerable"
+      }
+    },
+    {
+      "id": "GHSA-xvch-5gv4-984h",
+      "aliases": [
+        "CVE-2021-44906"
+      ],
+      "published": "2022-03-18T00:01:09Z",
+      "modified": "2026-03-13T22:11:59.523514Z",
+      "summary": "Prototype Pollution in minimist",
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "minimist"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.0.0"
+                },
+                {
+                  "fixed": "1.2.6"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "minimist"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "0.2.4"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://osv.dev/vulnerability/GHSA-xvch-5gv4-984h"
+        }
+      ],
+      "database_specific": {
+        "severity": "CRITICAL",
+        "kind": "vulnerable"
+      }
+    },
+    {
+      "id": "MAL-2025-46969",
+      "aliases": [
+        "GHSA-2v46-p5h4-248w"
+      ],
+      "published": "2025-09-08T17:11:19Z",
+      "modified": "2025-09-12T01:13:34Z",
+      "summary": "Malicious code in chalk (npm)",
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "chalk"
+          },
+          "versions": [
+            "5.6.1"
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://osv.dev/vulnerability/MAL-2025-46969"
+        }
+      ],
+      "database_specific": {
+        "severity": "CRITICAL",
+        "kind": "malicious"
+      }
+    },
+    {
+      "id": "MAL-2026-2307",
+      "aliases": [
+        "GHSA-fw8c-xr5c-95f9"
+      ],
+      "published": "2026-03-31T03:15:49Z",
+      "modified": "2026-04-07T14:52:30.013937Z",
+      "summary": "Malicious code in axios (npm)",
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "axios"
+          },
+          "versions": [
+            "0.30.4",
+            "1.14.1"
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://osv.dev/vulnerability/MAL-2026-2307"
+        }
+      ],
+      "database_specific": {
+        "severity": "CRITICAL",
+        "kind": "malicious"
+      }
+    },
+    {
+      "id": "PYSEC-2024-154",
+      "aliases": [],
+      "published": "2024-12-10T19:19:10Z",
+      "modified": "2026-06-28T22:30:11.689251300Z",
+      "summary": "A number of releases of ultralytics contained malicious crypto miner software.",
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "ultralytics"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "8.3.41"
+                },
+                {
+                  "fixed": "8.3.47"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://osv.dev/vulnerability/PYSEC-2024-154"
+        }
+      ],
+      "database_specific": {
+        "severity": "CRITICAL",
+        "kind": "malicious"
+      }
+    },
+    {
+      "id": "PYSEC-2026-2",
+      "aliases": [
+        "MAL-2026-2144"
+      ],
+      "published": "2026-03-24T15:35:32Z",
+      "modified": "2026-03-25T16:45:07.164747Z",
+      "summary": "Two litellm versions published containing credential harvesting malware",
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "litellm"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "1.82.7"
+                },
+                {
+                  "last_affected": "1.82.8"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://osv.dev/vulnerability/PYSEC-2026-2"
+        }
+      ],
+      "database_specific": {
+        "severity": "CRITICAL",
+        "kind": "malicious"
+      }
+    }
+  ]
+}

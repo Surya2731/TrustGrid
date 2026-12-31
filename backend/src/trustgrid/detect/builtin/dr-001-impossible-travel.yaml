@@ -1,0 +1,24 @@
+id: DR-001
+detection_id: DR-001
+name: Impossible travel login
+description: >
+  Two successful sign-ins for one account from different countries within an hour. Only the
+  country is compared (events carry no coordinates), so a VPN exit in another country also
+  fires it; a sign-in with no known country is never counted, and neither is a country written as a
+  name compared with one written as a code. The spellings of one login count together; two people
+  with one name in two companies do not, and the alert says which of them it is about (ann@corp.example).
+technique: T1078 Valid Accounts
+tactic: initial_access
+sources: [idp, saas_audit, cloud_audit, hypervisor]
+severity: high
+type: sequence
+onset: fired
+group_by: account
+window: 1h
+steps:
+  - name: sign-in
+    match: {action: login, outcome: success}
+  - name: sign-in from another country
+    match: {action: login, outcome: success}
+    same: [account.realm]
+    different: [geo.country]

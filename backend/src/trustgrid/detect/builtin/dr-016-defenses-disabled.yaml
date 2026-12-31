@@ -1,0 +1,26 @@
+id: DR-016
+detection_id: DR-016
+name: Logging or detection turned off
+description: >
+  Cloud audit logging stopped or deleted, a detector removed or flow logs deleted; a security
+  service stopped or its protection switched off on a computer; a log or lockdown setting changed
+  on a hypervisor. The computer half goes by the command (sc, net, taskkill, fltmc or
+  PowerShell), so a tool that does it another way is missed, and so is a service that is not in our
+  list. Of the settings of Defender only those count without which it does not see an attack.
+  Switching protection on does not count.
+technique: T1562 Impair Defenses
+tactic: defense_evasion
+sources: [cloud_audit, endpoint, hypervisor]
+severity: high
+type: threshold
+match:
+  - action: [stop_logging, delete_trail, delete_detector, delete_flow_logs]
+    outcome: success
+  - {action: process_create, stops_protection: {exists: true}}
+  - {action: process_create, command: {contains: auditpol /clear}}
+  - source_type: hypervisor
+    action: host_config_changed
+    target.id: {contains: [syslog, lockdown, audit], ignore_case: true}
+group_by: actor.id
+threshold: 1
+window: 1h

@@ -1,0 +1,29 @@
+id: github-audit
+version: "1.0"
+name: GitHub audit log
+vendor: GitHub
+summary: Organization activity in GitHub Enterprise Cloud - members, repositories, tokens and access.
+parser: github_audit
+collects: [Member and team changes, Repository visibility and access, Token and app activity]
+how_to_export:
+  - In the organization open Settings > Logs > Audit log and filter the period you need.
+  - Choose Export > JSON, or have your log shipper write the events to the collector's inbox.
+interval_minutes: 30
+silent_after_hours: 72
+max_lag_minutes: 120
+api:
+  url: https://api.github.com/orgs/{organization}/audit-log
+  hosts: ["api.github.com"]
+  auth: bearer
+  credential_label: Personal access token (classic)
+  credential_help: Give it only the read:audit_log scope. An organization owner has to create it.
+  settings:
+    - name: organization
+      label: GitHub organization
+      example: acme-inc
+      pattern: '[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?'
+  params: {phrase: "created:{since}..{until}", include: all, order: asc, per_page: "100"}
+  paging: link_header
+  scopes: [read:audit_log]
+  read_only_scope: 'read:[a-z_]+'
+  overlap_minutes: 15

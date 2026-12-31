@@ -1,0 +1,16 @@
+id: DR-007
+detection_id: DR-007
+name: Brute force against one account
+description: >
+  Ten or more failed sign-ins for one account within five minutes. CORP\ann, ann@corp.example and ann
+  count as one account, so two people with one name in two companies count together as well. Where
+  the log does not know the account, the name that was typed counts.
+technique: T1110 Brute Force
+tactic: credential_access
+sources: [idp, cloud_audit, saas_audit, hypervisor]
+severity: medium
+type: threshold
+match: {action: login, outcome: failure}
+group_by: account
+threshold: 10
+window: 5m

@@ -1,0 +1,54 @@
+id: DR-021
+detection_id: DR-021
+name: Command pasted and run after a web page
+description: >
+  Within five minutes of visiting a site that is not on "Trusted domains", the same person started
+  a command from the desktop or a terminal that is encoded, or that downloads something and runs that:
+  the trick where a fake page asks to paste a "fix" into the Run box. A download from "Trusted
+  domains" or from the office network does not count, and neither do commands started by management
+  software or the system account. The page itself is not judged, only that it is not a trusted one. What is run must be what was
+  downloaded, by a pipe, a variable or the name of the file: a program
+  from a zip file counts when PowerShell unpacks it in the same command. One that is unpacked in
+  another way, renamed first or started by hand later is missed here.
+technique: T1204 User Execution
+tactic: execution
+sources: [proxy, endpoint]
+severity: high
+type: sequence
+onset: fired
+group_by: account
+window: 5m
+steps:
+  - name: visit to a site that is not trusted
+    match:
+      source_type: proxy
+      action: [get, post, connect]
+      outcome: {not: failure}
+      attributes.domain: {not_in_list: trusted_domains}
+  - name: encoded or downloading command
+    match:
+      - action: process_create
+        attributes.image:
+          file_name: [powershell.exe, pwsh.exe, powershell, pwsh, cmd.exe, mshta.exe, msiexec.exe,
+            rundll32.exe, regsvr32.exe, wscript.exe, cscript.exe, certutil.exe]
+        runs_unseen: encoded
+        attributes.parent_image:
+          file_name: [explorer.exe, cmd.exe, windowsterminal.exe, powershell.exe, pwsh.exe]
+          or_missing: true
+      - action: process_create
+        attributes.image:
+          file_name: [powershell.exe, pwsh.exe, powershell, pwsh, cmd.exe, mshta.exe, msiexec.exe,
+            rundll32.exe, regsvr32.exe, wscript.exe, cscript.exe, certutil.exe]
+        runs_unseen: download
+        outside_hosts: {not_in_list: trusted_domains, or_missing: true}
+        attributes.parent_image:
+          file_name: [explorer.exe, cmd.exe, windowsterminal.exe, powershell.exe, pwsh.exe]
+          or_missing: true
+      # A Mac or Linux log names the terminal in too many ways to list them.
+      - action: process_create
+        attributes.image: {file_name: [bash, zsh, sh]}
+        runs_unseen: encoded
+      - action: process_create
+        attributes.image: {file_name: [bash, zsh, sh]}
+        runs_unseen: download
+        outside_hosts: {not_in_list: trusted_domains, or_missing: true}

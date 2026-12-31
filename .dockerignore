@@ -1,0 +1,41 @@
+# Never ship local data, secrets, caches, toolchains, or test output into container images (PLT-11).
+.git
+.env
+.env.*
+!.env.compose.example
+data/
+backups/
+.tools/
+*.db
+*.sqlite
+*.sqlite3
+*.tgbackup
+*.pem
+*.key
+*.p12
+*.pfx
+*.zip
+
+# Python caches & dev artifacts
+**/__pycache__/
+**/*.py[cod]
+backend/.venv/
+backend/.pytest_cache/
+backend/.mypy_cache/
+backend/.ruff_cache/
+backend/.hypothesis/
+backend/.coverage
+backend/tests/
+backend/fixtures/
+
+# Frontend caches & dev artifacts
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/
+frontend/test-results/
+frontend/playwright-report/
+frontend/e2e/
+
+# Documentation & helper scripts not needed at runtime
+docs/
+scripts/

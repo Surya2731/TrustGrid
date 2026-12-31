@@ -1,0 +1,23 @@
+id: DR-005B
+detection_id: DR-005
+name: Integration token used from a new country
+description: >
+  An integration's token was used from a country it was never used from in the last 14 days. Needs
+  at least three earlier uses with a known country, the first of them three days ago or more;
+  before that it says nothing. An attacker in the same country, or a log that gives no country, is
+  missed.
+technique: T1550 Use Alternate Authentication Material
+tactic: lateral_movement
+sources: [saas_audit]
+severity: high
+type: first_seen
+match:
+  source_type: saas_audit
+  action: [oauth_token_used, crm_records_read, bulk_export]
+  actor.type: [machine, ai_agent]
+  outcome: {not: failure}
+group_by: actor.id
+fields: [geo.country]
+history: 14d
+min_history: 3d
+window: 1d

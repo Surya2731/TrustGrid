@@ -1,0 +1,48 @@
+[
+  {
+    "key": 1001,
+    "chainId": 1001,
+    "createdTime": "2026-12-01T15:00:00.000Z",
+    "userName": "VSPHERE.LOCAL\\Administrator",
+    "eventTypeId": "vim.event.UserLoginSessionEvent",
+    "fullFormattedMessage": "User VSPHERE.LOCAL\\Administrator logged in as pyvmomi",
+    "ipAddress": "10.9.9.9"
+  },
+  {
+    "key": 1002,
+    "chainId": 1002,
+    "createdTime": "2026-12-01T15:01:00.000Z",
+    "userName": "root",
+    "eventTypeId": "vim.event.BadUsernameSessionEvent",
+    "fullFormattedMessage": "Cannot login root@10.9.9.10",
+    "ipAddress": "10.9.9.10"
+  },
+  {
+    "key": 1003,
+    "chainId": 1003,
+    "createdTime": "2026-12-01T15:05:00.000Z",
+    "userName": "VSPHERE.LOCAL\\Administrator",
+    "eventTypeId": "vim.event.VmPoweredOffEvent",
+    "fullFormattedMessage": "vm-fileserver on esx01 is powered off",
+    "vm": {
+      "name": "vm-fileserver"
+    },
+    "host": {
+      "name": "esx01"
+    }
+  },
+  {
+    "key": 1004,
+    "chainId": 1004,
+    "createdTime": "2026-12-01T15:06:00.000Z",
+    "userName": "VSPHERE.LOCAL\\Administrator",
+    "eventTypeId": "vim.event.DatastoreFileDeletedEvent",
+    "fullFormattedMessage": "File deleted from datastore",
+    "ds": {
+      "name": "datastore1"
+    },
+    "host": {
+      "name": "esx01"
+    }
+  }
+]

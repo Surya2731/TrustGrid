@@ -1,0 +1,142 @@
+{
+  "errors": [],
+  "parser": "github_audit",
+  "records": [
+    {
+      "action": "repo.create",
+      "actor_id": "4001",
+      "actor_kind": null,
+      "actor_name": "dev-rao",
+      "attributes": {
+        "event_id": "doc-1",
+        "operation_type": "create",
+        "org": "example-org",
+        "transport": "http",
+        "user_agent": "Mozilla/5.0"
+      },
+      "city": null,
+      "country": "US",
+      "device_id": null,
+      "line": 1,
+      "outcome": null,
+      "raw": {
+        "@timestamp": 1764589200000,
+        "_document_id": "doc-1",
+        "action": "repo.create",
+        "actor": "dev-rao",
+        "actor_id": 4001,
+        "actor_ip": "203.0.113.77",
+        "actor_location": {
+          "country_code": "US"
+        },
+        "operation_type": "create",
+        "org": "example-org",
+        "repo": "example-org/payments",
+        "transport_protocol_name": "http",
+        "user_agent": "Mozilla/5.0"
+      },
+      "session_id": null,
+      "source_type": "saas_audit",
+      "src_ip": "203.0.113.77",
+      "target_id": "example-org/payments",
+      "target_type": "repository",
+      "timestamp": 1764589200000
+    },
+    {
+      "action": "oauth_authorization.create",
+      "actor_id": "4001",
+      "actor_kind": null,
+      "actor_name": "dev-rao",
+      "attributes": {
+        "event_id": "doc-2",
+        "org": "example-org",
+        "programmatic_access": "OAuth access token",
+        "token_id": 99
+      },
+      "city": null,
+      "country": null,
+      "device_id": null,
+      "line": 2,
+      "outcome": null,
+      "raw": {
+        "@timestamp": 1764589320000,
+        "_document_id": "doc-2",
+        "action": "oauth_authorization.create",
+        "actor": "dev-rao",
+        "actor_id": 4001,
+        "actor_ip": "203.0.113.77",
+        "org": "example-org",
+        "programmatic_access_type": "OAuth access token",
+        "token_id": 99,
+        "user": "dev-rao"
+      },
+      "session_id": null,
+      "source_type": "saas_audit",
+      "src_ip": "203.0.113.77",
+      "target_id": "dev-rao",
+      "target_type": "user",
+      "timestamp": 1764589320000
+    },
+    {
+      "action": "org.add_member",
+      "actor_id": "4002",
+      "actor_kind": null,
+      "actor_name": "org-owner",
+      "attributes": {
+        "event_id": "doc-3",
+        "org": "example-org"
+      },
+      "city": null,
+      "country": null,
+      "device_id": null,
+      "line": 3,
+      "outcome": null,
+      "raw": {
+        "@timestamp": 1764589440000,
+        "_document_id": "doc-3",
+        "action": "org.add_member",
+        "actor": "org-owner",
+        "actor_id": 4002,
+        "actor_ip": "198.51.100.1",
+        "org": "example-org",
+        "user": "new-hire"
+      },
+      "session_id": null,
+      "source_type": "saas_audit",
+      "src_ip": "198.51.100.1",
+      "target_id": "new-hire",
+      "target_type": "user",
+      "timestamp": 1764589440000
+    },
+    {
+      "action": "protected_branch.destroy",
+      "actor_id": "dev-rao",
+      "actor_kind": null,
+      "actor_name": "dev-rao",
+      "attributes": {
+        "event_id": "doc-4",
+        "org": "example-org"
+      },
+      "city": null,
+      "country": null,
+      "device_id": null,
+      "line": 4,
+      "outcome": null,
+      "raw": {
+        "_document_id": "doc-4",
+        "action": "protected_branch.destroy",
+        "actor": "dev-rao",
+        "created_at": 1764589560000,
+        "org": "example-org",
+        "repo": "example-org/payments"
+      },
+      "session_id": null,
+      "source_type": "saas_audit",
+      "src_ip": null,
+      "target_id": "example-org/payments",
+      "target_type": "repository",
+      "timestamp": 1764589560000
+    }
+  ],
+  "truncated": false
+}

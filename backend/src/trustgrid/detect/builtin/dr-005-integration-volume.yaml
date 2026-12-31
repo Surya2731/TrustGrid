@@ -1,0 +1,26 @@
+id: DR-005
+detection_id: DR-005
+name: Integration reads far more than usual
+description: >
+  An integration read many more records in an hour than in any hour of the last three days. That is
+  any sixty minutes, not only an hour of the clock.
+  Compared with its own history only, so it says nothing about an integration that was not active
+  in at least 12 of those 72 hours. That includes every integration on the first day of a new log
+  source. DR-013B looks at whole days and needs three of them.
+technique: T1528 Steal Application Access Token
+tactic: collection
+sources: [saas_audit]
+severity: high
+type: baseline
+match:
+  source_type: saas_audit
+  action: [oauth_token_used, crm_records_read, bulk_export]
+  actor.type: [machine, ai_agent]
+group_by: actor.id
+sum: attributes.records
+bucket: 1h
+history: 72
+min_history: 12
+sigma: 4
+above_peak: 3
+min_count: 5000

@@ -1,0 +1,104 @@
+{
+  "errors": [],
+  "parser": "entra_audit",
+  "records": [
+    {
+      "action": "Add member to role",
+      "actor_id": "6f0a0001-0000-4000-8000-0000000000aa",
+      "actor_kind": "User",
+      "actor_name": "it.admin@example.test",
+      "attributes": {
+        "category": "RoleManagement",
+        "correlation_id": "b3b3b3b3-0000-4000-8000-000000000001",
+        "event_id": "Directory_8a2c_1",
+        "operation_type": "Assign"
+      },
+      "city": null,
+      "country": null,
+      "device_id": null,
+      "line": 1,
+      "outcome": "success",
+      "raw": {
+        "activityDateTime": "2026-12-01T11:00:00.1234567Z",
+        "activityDisplayName": "Add member to role",
+        "category": "RoleManagement",
+        "correlationId": "b3b3b3b3-0000-4000-8000-000000000001",
+        "id": "Directory_8a2c_1",
+        "initiatedBy": {
+          "app": null,
+          "user": {
+            "displayName": "IT Admin",
+            "id": "6f0a0001-0000-4000-8000-0000000000aa",
+            "ipAddress": "203.0.113.22",
+            "userPrincipalName": "it.admin@example.test"
+          }
+        },
+        "operationType": "Assign",
+        "result": "success",
+        "resultReason": "",
+        "targetResources": [
+          {
+            "displayName": "Ben Okafor",
+            "id": "6f0a0002-0000-4000-8000-0000000000bb",
+            "type": "User",
+            "userPrincipalName": "ben.okafor@example.test"
+          }
+        ]
+      },
+      "session_id": null,
+      "source_type": "idp",
+      "src_ip": "203.0.113.22",
+      "target_id": "ben.okafor@example.test",
+      "target_type": "User",
+      "timestamp": "2026-12-01T11:00:00.1234567Z"
+    },
+    {
+      "action": "Add service principal",
+      "actor_id": "22222222-0000-4000-8000-000000000002",
+      "actor_kind": "Application",
+      "actor_name": "Provisioning Bot",
+      "attributes": {
+        "category": "ApplicationManagement",
+        "event_id": "Directory_8a2c_2",
+        "operation_type": "Add",
+        "result_reason": "Insufficient privileges"
+      },
+      "city": null,
+      "country": null,
+      "device_id": null,
+      "line": 2,
+      "outcome": "failure",
+      "raw": {
+        "activityDateTime": "2026-12-01T11:20:00Z",
+        "activityDisplayName": "Add service principal",
+        "category": "ApplicationManagement",
+        "id": "Directory_8a2c_2",
+        "initiatedBy": {
+          "app": {
+            "appId": "11111111-0000-4000-8000-000000000001",
+            "displayName": "Provisioning Bot",
+            "servicePrincipalId": "22222222-0000-4000-8000-000000000002"
+          },
+          "user": null
+        },
+        "operationType": "Add",
+        "result": "failure",
+        "resultReason": "Insufficient privileges",
+        "targetResources": [
+          {
+            "displayName": "Mailer",
+            "id": "33333333-0000-4000-8000-000000000003",
+            "type": "ServicePrincipal"
+          }
+        ]
+      },
+      "session_id": null,
+      "source_type": "idp",
+      "src_ip": null,
+      "target_id": "Mailer",
+      "target_type": "ServicePrincipal",
+      "timestamp": "2026-12-01T11:20:00Z"
+    }
+  ],
+  "truncated": false
+}

@@ -1,0 +1,15 @@
+id: DR-028
+detection_id: DR-028
+name: Rapid sign-ins to many devices
+description: One account signs in successfully on five or more different devices within an hour.
+technique: T1021 Remote Services
+tactic: lateral_movement
+sources: [idp, endpoint]
+severity: high
+type: threshold
+onset: fired
+match: {action: login, outcome: success, device_id: {exists: true}}
+group_by: actor.id
+distinct: device_id
+threshold: 5
+window: 1h

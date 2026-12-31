@@ -1,0 +1,14 @@
+id: aws-cloudtrail
+version: "1.0"
+name: AWS CloudTrail
+vendor: Amazon Web Services
+summary: API calls in an AWS account - who did what, from where, and whether it worked.
+parser: cloudtrail
+collects: [Console sign-ins, IAM and policy changes, S3 object access when data events are on, Logging and detection changes]
+how_to_export:
+  - CloudTrail writes .json.gz files to the S3 bucket of your trail.
+  - Copy new files into the collector's inbox (for example with aws s3 sync). Compressed files are read as they are.
+file_types: [.json]
+interval_minutes: 15
+silent_after_hours: 24
+max_lag_minutes: 120

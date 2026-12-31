@@ -1,0 +1,36 @@
+id: entra-signin
+version: "1.0"
+name: Microsoft Entra sign-ins
+vendor: Microsoft
+summary: Every interactive sign-in to Microsoft Entra ID, with location, device and result.
+parser: entra_signin
+collects: [Sign-ins and failures, MFA results, Location and device]
+how_to_export:
+  - In the Entra admin center open Monitoring > Sign-in logs and set the time range.
+  - Choose Download > JSON, or have your log shipper write the events to the collector's inbox.
+interval_minutes: 15
+silent_after_hours: 24
+max_lag_minutes: 180
+api:
+  url: https://graph.microsoft.com/v1.0/auditLogs/signIns
+  hosts: ["graph.microsoft.com"]
+  auth: entra
+  credential_label: Client secret
+  credential_help: From an app registration that has only the AuditLog.Read.All application permission, with admin consent.
+  settings:
+    - name: tenant_id
+      label: Directory (tenant) ID
+      example: 11111111-2222-3333-4444-555555555555
+      pattern: '[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}'
+    - name: client_id
+      label: Application (client) ID
+      example: 66666666-7777-8888-9999-000000000000
+      pattern: '[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}'
+  params:
+    $filter: createdDateTime ge {since} and createdDateTime le {until}
+    $top: "1000"
+  paging: next_field
+  next_field: "@odata.nextLink"
+  scopes: [AuditLog.Read.All]
+  read_only_scope: '[A-Za-z-]+\.Read(Basic)?(\.All)?'
+  overlap_minutes: 60

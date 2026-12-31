@@ -1,0 +1,54 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: trustgrid-migrate
+  namespace: trustgrid
+  labels:
+    app.kubernetes.io/name: trustgrid-migrate
+    app.kubernetes.io/part-of: trustgrid
+spec:
+  backoffLimit: 3
+  ttlSecondsAfterFinished: 600
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: trustgrid-migrate
+        app.kubernetes.io/part-of: trustgrid
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: migrate
+          image: ghcr.io/trustgrid/trustgrid-api:latest
+          imagePullPolicy: IfNotPresent
+          command: ["python", "-m", "trustgrid.db.migrate", "upgrade", "head"]
+          envFrom:
+            - configMapRef:
+                name: trustgrid-config
+            - secretRef:
+                name: trustgrid-secrets
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir: {}
